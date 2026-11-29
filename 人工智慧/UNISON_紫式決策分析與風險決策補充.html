@@ -19,7 +19,7 @@ main { position:relative; }
 body { padding-bottom:80px; }
 @media(max-width:600px) { .draw-toolbar { width:calc(100% - 16px); left:8px; right:8px; bottom:8px; } .draw-toolbar button { padding:7px; } .draw-controls input[type="range"] { width:54px; } body { padding-bottom:130px; } }
 
-</style><style>.note-figure{display:block;padding:20px 0 8px}.note-figure svg{display:block;width:100%;height:auto;border:1px solid #d6e5e3;border-radius:18px}</style></head><body><header class="hero"><a class="back" href="決策分析_期中統整.html">← 回到決策分析期中筆記</a><div class="eyebrow">DECISION ANALYSIS · UNISON</div><h1>UNISON 與風險決策</h1><p>六階段架構、SMART、AHP、貝氏更新與資訊價值，搭配逐步計算。</p></header><div class="layout"><nav aria-label="補充筆記目錄"><strong>筆記目錄</strong><ol><li><a href="#section-1">一、UNISON 紫式決策分析架構</a></li><li><a href="#section-2">二、U：瞭解問題與問題定義</a></li><li><a href="#section-3">三、N：利基發掘，界定決策範圍</a></li><li><a href="#section-4">四、I：架構影響關係</a></li><li><a href="#section-5">五、S：感受並客觀敘述方案結果</a></li><li><a href="#section-6">六、O：綜合判斷與權衡</a></li><li><a href="#section-7">七、N：做決策、執行與回饋</a></li><li><a href="#section-8">八、把 UNISON 和先前學過的方法接起來</a></li><li><a href="#section-9">九、值得補充 1：SMART 的權重不只是「重要性」</a></li><li><a href="#section-10">十、值得補充 2：AHP 除了算比較次數，還要檢查一致性</a></li><li><a href="#section-11">十一、值得補充 3：完全不確定與風險決策的差別</a></li><li><a href="#section-12">十二、期望貨幣價值 EMV</a></li><li><a href="#section-13">十三、貝氏定理：新資訊如何改變原本的判斷？</a></li><li><a href="#section-14">十四、用講義的鑽油例子，串起 Bayes 與資訊價值</a></li><li><a href="#section-15">十五、EVE／EVSI：不完美資訊值多少？</a></li><li><a href="#section-16">十六、EVPI：完美資訊的價值</a></li><li><a href="#section-17">十七、決策樹的解題順序</a></li><li><a href="#section-18">十八、貝氏網路：處理多個相互關聯的不確定因素</a></li><li><a href="#section-19">十九、DEA 還能補充什麼？</a></li><li><a href="#section-20">二十、建議補進原筆記的章節順序</a></li></ol></nav><main><h1>UNISON 紫式決策分析與風險決策補充</h1>
+</style><style>.note-figure{display:block;padding:20px 0 8px}.note-figure svg{display:block;width:100%;height:auto;border:1px solid #d6e5e3;border-radius:18px}</style></head><body><header class="hero"><a class="back" href="決策分析_期中統整.html">← 回到決策分析期中筆記</a><div class="eyebrow">DECISION ANALYSIS · UNISON</div><h1>UNISON 與風險決策</h1><p>六階段架構、SMART、AHP、貝氏更新與資訊價值，搭配逐步計算。</p><p><a style="color:#d8f1ed;text-decoration:underline" href="#exam-focus">先看考前重點與計算題</a></p></header><div class="layout"><nav aria-label="補充筆記目錄"><strong>筆記目錄</strong><ol><li><a href="#section-1">一、UNISON 紫式決策分析架構</a></li><li><a href="#section-2">二、U：瞭解問題與問題定義</a></li><li><a href="#section-3">三、N：利基發掘，界定決策範圍</a></li><li><a href="#section-4">四、I：架構影響關係</a></li><li><a href="#section-5">五、S：感受並客觀敘述方案結果</a></li><li><a href="#section-6">六、O：綜合判斷與權衡</a></li><li><a href="#section-7">七、N：做決策、執行與回饋</a></li><li><a href="#section-8">八、把 UNISON 和先前學過的方法接起來</a></li><li><a href="#section-9">九、值得補充 1：SMART 的權重不只是「重要性」</a></li><li><a href="#section-10">十、值得補充 2：AHP 除了算比較次數，還要檢查一致性</a></li><li><a href="#section-11">十一、值得補充 3：完全不確定與風險決策的差別</a></li><li><a href="#section-12">十二、期望貨幣價值 EMV</a></li><li><a href="#section-13">十三、貝氏定理：新資訊如何改變原本的判斷？</a></li><li><a href="#section-14">十四、用講義的鑽油例子，串起 Bayes 與資訊價值</a></li><li><a href="#section-15">十五、EVE／EVSI：不完美資訊值多少？</a></li><li><a href="#section-16">十六、EVPI：完美資訊的價值</a></li><li><a href="#section-17">十七、決策樹的解題順序</a></li><li><a href="#section-18">十八、貝氏網路：處理多個相互關聯的不確定因素</a></li><li><a href="#section-19">十九、DEA 還能補充什麼？</a></li><li><a href="#section-20">二十、建議補進原筆記的章節順序</a></li></ol><p><a href="#exam-focus"><strong>考前重點與計算題</strong></a></p></nav><main><h1>UNISON 紫式決策分析與風險決策補充</h1>
 <p>有，而且最值得補充的是：<strong>先前的筆記已經涵蓋決策陷阱、衡量尺度、AHP 比較次數和最小最大後悔值，但對「整個決策流程怎麼串起來」以及「有機率資訊時怎麼決策」還不夠完整。</strong></p>
 <p>你說的 <strong>UNISON</strong>，在這份教材中指的是<strong>紫式決策分析架構</strong>。它不是單一的計算公式，而是一套從釐清問題、建立模型，到執行與回饋的流程。</p>
 <p>這次對照後，建議補充：</p>
@@ -1250,7 +1250,140 @@ B=\frac{80}{10}=8
 <li><p><strong>貝氏網路與敏感度分析</strong><br>理解多個不確定因素如何相互關聯，以及結論何時會改變。</p>
 </li>
 </ol>
-</main></div><footer>根據使用者提供的決策分析講義整理</footer><script>
+<section id="exam-focus" aria-label="決策分析考前重點"><h2>考前重點：UNISON、風險決策與貝氏分析</h2>
+<p>考試重點包括 UNISON 架構、風險下的決策影響圖、貝氏與決策樹。考試可攜帶的紙張、計算機規定請再向老師或課程公告確認。</p>
+<h3>先看讀書地圖</h3>
+<ol>
+<li><strong>UNISON</strong>：背出六階段，更要會將一道題的元素放進架構。</li>
+<li><strong>影響圖與決策樹</strong>：判斷什麼時候知道什麼，依時間順序畫圖。</li>
+<li><strong>風險下的決策</strong>：給定狀態機率後，計算各方案的期望報酬並比較。</li>
+<li><strong>貝氏更新</strong>：用先驗、概似及全機率算出證據後的後驗機率。</li>
+<li><strong>資訊價值</strong>：分辨無資訊、樣本資訊和完美資訊，別漏扣調查成本。</li>
+</ol>
+<p>既有詳解：<a href="#section-1">UNISON 六階段</a>、<a href="#section-12">期望貨幣價值</a>、<a href="#section-13">貝氏定理</a>、<a href="#section-14">鑽油例題</a>、<a href="#section-15">樣本資訊價值</a>、<a href="#section-16">完美資訊價值</a>、<a href="#section-17">決策樹</a>、<a href="#section-18">貝氏網路</a>。</p>
+<h3>一、UNISON 六階段：題目怎麼套？</h3>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>要做的事</th>
+<th>考試作答時寫什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U Understand</td>
+<td>瞭解並定義真正的問題</td>
+<td>決策者、情境、限制與決策問題</td>
+</tr>
+<tr>
+<td>N Niche</td>
+<td>界定範圍、發掘利基</td>
+<td>目標、可選方案與不確定因素</td>
+</tr>
+<tr>
+<td>I Influence</td>
+<td>架構元素間影響關係</td>
+<td>根本目標階層、工具目標網路或影響圖</td>
+</tr>
+<tr>
+<td>S Sense and describe</td>
+<td>描述各方案的可能結果</td>
+<td>屬性、衡量尺度、各狀態下的結果表</td>
+</tr>
+<tr>
+<td>O Overall judgment</td>
+<td>評價結果並權衡</td>
+<td>價值、效用、權重、機率、比較與敏感度</td>
+</tr>
+<tr>
+<td>N decisioN</td>
+<td>選擇、執行並追蹤</td>
+<td>建議方案、配套、監測與必要時修正</td>
+</tr>
+</tbody></table>
+<p>記憶順序：<strong>問題 → 範圍 → 關係 → 結果 → 權衡 → 決策與執行</strong>。最後 N 是取自 decisioN 的字尾。流程可以反覆回頭修正，不需硬背成不能回頭的流水線。</p>
+<p><strong>一題示範：是否進入新市場？</strong> 決策者是公司；目標可包括獲利、控制風險及維持財務彈性；方案可為立即進入、先試營運、暫不進入；市場需求與競爭反應是不確定因素。先建立這些元素，再描述各狀態下的結果，依決策者偏好比較方案，最後規劃執行與追蹤。</p>
+<p>注意：目標是「希望達成什麼」，方案是「可以選擇做什麼」，不確定因素是「事前不能完全掌控的結果」。不要一開始就把某方案當成唯一目標。</p>
+<h3>二、風險下的決策影響圖：先釐清關係，再畫決策樹</h3>
+<p>影響圖用有向無環圖表示決策元素之間的關係。常見慣例：<strong>方形為決策節點、橢圓為機會節點、圓角矩形為結果或計算節點</strong>；講義和其他教材符號可略有不同，要看題目圖例。</p>
+<pre><code class="language-text">自然狀態（有油／無油） ───────┐
+          │                    ↓
+          └→ 震測結果 → 決策（鑽井或賣地） → 報酬
+</code></pre>
+<p>這是有震測的簡化情境：自然狀態影響震測結果與報酬，震測結果在決策前可觀察，故也影響可做的決策。若決策者是否震測也是選項，應額外畫出「是否震測」的決策，並表達未震測時沒有觀測到結果。</p>
+<p><strong>箭頭需看節點意義。</strong> 指向機會或結果節點的箭頭表達模型中的依賴；指向決策節點的箭頭常表示做決策前可取得的資訊。依賴關係不自動證明因果。</p>
+<h3>三、風險下的決策：先算期望值</h3>
+<p>若自然狀態 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\theta_j</annotation></semantics></math></span> 的機率 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\theta_j)</annotation></semantics></math></span> 已給定，且 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u(a_i,\theta_j)</annotation></semantics></math></span> 為方案報酬：</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>M</mi><mi>V</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><mi>P</mi><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><mi>u</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">EMV(a_i)=\sum_j P(\theta_j)\,u(a_i,\theta_j)</annotation></semantics></math></span></p>
+<p>對報酬問題，選最大 EMV；若表格為成本，依題意選較小的期望成本。不要將未提供機率的完全不確定問題直接套成已知機率的風險決策。</p>
+<p>**例：**需求高的機率為 0.4，低的機率為 0.6。擴張的報酬分別為 100、−60；維持現狀的報酬都是 20。</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>M</mi><mi>V</mi><mo stretchy="false">(</mo><mtext>擴張</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn><mo stretchy="false">(</mo><mn>100</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.6</mn><mo stretchy="false">(</mo><mo>−</mo><mn>60</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">EMV(擴張)=0.4(100)+0.6(-60)=4</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>M</mi><mi>V</mi><mo stretchy="false">(</mo><mtext>維持</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.6</mn><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">EMV(維持)=0.4(20)+0.6(20)=20</annotation></semantics></math></span></p>
+<p>因此依最大期望貨幣報酬選維持。若題目考慮風險偏好，應以期望效用等指定準則判斷；最大 EMV 不必然等於最大期望效用。</p>
+<h3>四、決策樹：由左到右畫、由右到左算</h3>
+<ol>
+<li>依時間順序畫出決策、觀察資訊、自然狀態及最終報酬。</li>
+<li>檢查每個機會節點的分支機率合計為 1，且使用的是該節點已知資訊下的條件機率。</li>
+<li>從最右端往左回推：機會節點按機率加權；決策節點選符合目標的最佳分支。</li>
+<li>寫出每個資訊結果下應採取的動作，並確認是否已扣成本。</li>
+</ol>
+<pre><code class="language-text">是否做震測？
+├─ 不做 → 選鑽井或賣地 → 有油／沒油 → 報酬
+└─ 做   → 看震測結果 → 選鑽井或賣地 → 有油／沒油 → 報酬扣震測費
+</code></pre>
+<p>畫圖時不能在決策前偷看尚未觀察到的自然狀態；相同資訊狀態下只能選同一個動作。若震測費用 30 已經寫入末端報酬，就不要再扣一次。</p>
+<h3>五、貝氏定理：先驗 → 證據 → 後驗</h3>
+<p>令 H 為有油、E 為檢測有利：</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo>∣</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo>∣</mo><mi>H</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo>∣</mo><mi>H</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo>∣</mo><msup><mi>H</mi><mi>c</mi></msup><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><msup><mi>H</mi><mi>c</mi></msup><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(H\mid E)=\frac{P(E\mid H)P(H)}{P(E\mid H)P(H)+P(E\mid H^c)P(H^c)}</annotation></semantics></math></span></p>
+<p>**代入順序：**先列 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(H)</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msup><mi>H</mi><mi>c</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(H^c)</annotation></semantics></math></span> 和兩個概似；用全機率求 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(E)</annotation></semantics></math></span>；再算後驗。特別注意 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo>∣</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(E\mid H)</annotation></semantics></math></span> 與 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo>∣</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(H\mid E)</annotation></semantics></math></span> 不相同。</p>
+<p>鑽油例：先驗 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">P(H)=0.25</annotation></semantics></math></span>，有油時有利的機率 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo>∣</mo><mi>H</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">P(E\mid H)=0.6</annotation></semantics></math></span>，沒油時有利的機率 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo>∣</mo><msup><mi>H</mi><mi>c</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">P(E\mid H^c)=0.2</annotation></semantics></math></span>。</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.6</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.2</mn><mo stretchy="false">(</mo><mn>0.75</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">P(E)=0.6(0.25)+0.2(0.75)=0.30</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo>∣</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>0.6</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo></mrow><mn>0.30</mn></mfrac><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">P(H\mid E)=\frac{0.6(0.25)}{0.30}=0.50</annotation></semantics></math></span></p>
+<p>若檢測不利 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>E</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">E^c</annotation></semantics></math></span>，則 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msup><mi>E</mi><mi>c</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">P(E^c)=0.70</annotation></semantics></math></span>，且 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo>∣</mo><msup><mi>E</mi><mi>c</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>0.70</mn><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">P(H\mid E^c)=0.4(0.25)/0.70=1/7</annotation></semantics></math></span>。有利與不利兩種結果都要算，不能只算陽性那一支。</p>
+<h3>六、鑽油題完整回推：把貝氏、樹和資訊價值串起來</h3>
+<p>以下單位統一為<strong>千美元</strong>，依先前講義例題的決策樹數值整理；講義不同頁面的金額位數有差異，考試依題目給定單位為準。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th align="right">有油</th>
+<th align="right">沒油</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>鑽井</td>
+<td align="right">700</td>
+<td align="right">−100</td>
+</tr>
+<tr>
+<td>賣地</td>
+<td align="right">90</td>
+<td align="right">90</td>
+</tr>
+</tbody></table>
+<p><strong>不做震測：</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>M</mi><mi>V</mi><mo stretchy="false">(</mo><mtext>鑽井</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.25</mn><mo stretchy="false">(</mo><mn>700</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.75</mn><mo stretchy="false">(</mo><mo>−</mo><mn>100</mn><mo stretchy="false">)</mo><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">EMV(鑽井)=0.25(700)+0.75(-100)=100</annotation></semantics></math></span>，比賣地 90 高，所以基準值是 100。</p>
+<p>**震測有利：**後驗有油機率為 0.5；鑽井期望值 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo stretchy="false">(</mo><mn>700</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.5</mn><mo stretchy="false">(</mo><mo>−</mo><mn>100</mn><mo stretchy="false">)</mo><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">0.5(700)+0.5(-100)=300</annotation></semantics></math></span>，高於賣地 90，故選鑽井。</p>
+<p>**震測不利：**後驗有油機率為 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">1/7</annotation></semantics></math></span>；鑽井期望值 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>700</mn><mi mathvariant="normal">/</mi><mn>7</mn><mo>−</mo><mn>600</mn><mi mathvariant="normal">/</mi><mn>7</mn><mo>=</mo><mn>100</mn><mi mathvariant="normal">/</mi><mn>7</mn><mo>≈</mo><mn>14.29</mn></mrow><annotation encoding="application/x-tex">700/7-600/7=100/7\approx14.29</annotation></semantics></math></span>，低於賣地 90，故選賣地。</p>
+<p>因此，在<strong>未扣震測成本</strong>下，先觀察結果再決策的期望值為：</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><msub><mi>V</mi><mrow><mi>s</mi><mi>a</mi><mi>m</mi><mi>p</mi><mi>l</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>0.3</mn><mo stretchy="false">(</mo><mn>300</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.7</mn><mo stretchy="false">(</mo><mn>90</mn><mo stretchy="false">)</mo><mo>=</mo><mn>153</mn></mrow><annotation encoding="application/x-tex">EV_{sample}=0.3(300)+0.7(90)=153</annotation></semantics></math></span></p>
+<p>樣本資訊價值又可稱 EVE／EVSI：<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>153</mn><mo>−</mo><mn>100</mn><mo>=</mo><mn>53</mn></mrow><annotation encoding="application/x-tex">153-100=53</annotation></semantics></math></span>。若震測成本為 30，則有震測的淨期望值為 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>153</mn><mo>−</mo><mn>30</mn><mo>=</mo><mn>123</mn></mrow><annotation encoding="application/x-tex">153-30=123</annotation></semantics></math></span>，比無震測的 100 多 23；所以在此假設下應做震測。</p>
+<h3>七、EVPI 與 EVSI：哪個減哪個？</h3>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>V</mi><mi>P</mi><mi>I</mi><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><mi>P</mi><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><mi>u</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>−</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><munder><mo>∑</mo><mi>j</mi></munder><mi>P</mi><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mi>u</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">EVPI=\sum_jP(\theta_j)\max_i u(a_i,\theta_j)-\max_i\sum_jP(\theta_j)u(a_i,\theta_j)</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mi>V</mi><mi>S</mi><mi>I</mi><mo>=</mo><mi>E</mi><msub><mi>V</mi><mrow><mi>s</mi><mi>a</mi><mi>m</mi><mi>p</mi><mi>l</mi><mi>e</mi></mrow></msub><mo>−</mo><mi>E</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>o</mi><mtext> </mtext><mi>i</mi><mi>n</mi><mi>f</mi><mi>o</mi><mi>r</mi><mi>m</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">EVSI=EV_{sample}-EV_{no\ information}</annotation></semantics></math></span></p>
+<p>完美資訊假設決策前能知道真實狀態，所以有油鑽井、沒油賣地：<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo stretchy="false">(</mo><mn>700</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.75</mn><mo stretchy="false">(</mo><mn>90</mn><mo stretchy="false">)</mo><mo>=</mo><mn>242.5</mn></mrow><annotation encoding="application/x-tex">0.25(700)+0.75(90)=242.5</annotation></semantics></math></span>；減去無資訊最佳值 100，得 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>V</mi><mi>P</mi><mi>I</mi><mo>=</mo><mn>142.5</mn></mrow><annotation encoding="application/x-tex">EVPI=142.5</annotation></semantics></math></span>。</p>
+<p>樣本資訊依各檢測結果更新後分別選最佳方案，得到 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>V</mi><mi>S</mi><mi>I</mi><mo>=</mo><mn>53</mn></mrow><annotation encoding="application/x-tex">EVSI=53</annotation></semantics></math></span>。在可免費忽略資訊等一般假設下，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>E</mi><mi>V</mi><mi>S</mi><mi>I</mi><mo>≤</mo><mi>E</mi><mi>V</mi><mi>P</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">0\le EVSI\le EVPI</annotation></semantics></math></span>。資訊的淨效益是 EVSI 減成本；兩者單位要一致。</p>
+<h3>八、考前自己檢查</h3>
+<ul>
+<li>可以不用看答案說出 UNISON 六階段和每一步的產出嗎？</li>
+<li>能把題目文字區分為目標、方案、可觀察資訊和自然狀態嗎？</li>
+<li>影響圖中，觀察結果是在選方案之前，還是之後才知道？</li>
+<li>決策樹每個機會節點的機率是否合計 1？是否使用正確的先驗或後驗？</li>
+<li>貝氏分母是否包含互斥狀態的所有可能來源？</li>
+<li>EVSI 是否先對各個觀察結果選最佳方案，再按觀察結果機率加權？</li>
+<li>調查費用是否只扣一次？金額單位是否一致？</li>
+<li>是否把「結果好」誤認成「當時資訊下的決策一定好」？</li>
+</ul>
+</section></main></div><footer>根據使用者提供的決策分析講義整理</footer><script>
 (() => {
   const main = document.querySelector('main');
   const key = 'notebook-draw-v1:' + decodeURIComponent(location.pathname.split('/').pop());
