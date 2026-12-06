@@ -57,6 +57,10 @@
       margin-bottom: .8rem;
     }
     article > :last-child { margin-bottom: 0; }
+    .solution { border-top: 1px solid var(--line); margin-top: .9rem; padding-top: .55rem; }
+    .solution summary { color: var(--accent); cursor: pointer; font-weight: 650; }
+    .solution[open] summary { margin-bottom: .6rem; }
+    .solution > :last-child { margin-bottom: 0; }
     .math {
       padding: .65rem .9rem;
       border-inline-start: 3px solid #7cac9c;
@@ -89,7 +93,7 @@
   <header class="hero">
     <div class="wrap">
       <h1>線性規劃考題</h1>
-      <p>作業 2-2 與作業 3｜繁中複習題</p>
+      <p>作業 2-2 與作業 3｜複習題、解題步驟與重點</p>
       <nav aria-label="作業索引">
         <a href="#hw2-2">作業 2-2</a>
         <a href="#hw3">作業 3</a>
@@ -106,6 +110,10 @@
       <article>
         <h4>（1）單純形法的計算效率</h4>
         <p>閱讀第 3.7 節（第 124–128 頁）後整理筆記，至少一張 A4，並在需要時使用數學符號。</p>
+        <details class="solution">
+          <summary>閱讀重點</summary>
+          <ol><li>總運算量約為每次換基的運算量乘以換基次數。完整單純形表每步 O(mn)，實務上常見約 O(m) 步。</li><li>定理 3.5 的變形立方體有 2ⁿ 個頂點。某個換基規則會走遍頂點，共 2ⁿ−1 步。三維例子的起點與終點相鄰，另選一條邊只需一步。</li><li>多面體直徑是所有頂點對的最短路徑長度中的最大值。沿邊移動時，起點到唯一最優點的距離是步數下界。</li><li>平均步數取決於問題的抽樣方式。課本固定係數並隨機選擇各不等式方向，在特定規則下對可行問題取平均，至多 n/2 步。</li></ol>
+        </details>
       </article>
 
       <h3>Part 2｜範例題</h3>
@@ -123,6 +131,10 @@
           <li>若輔助問題的成本無下界，證明原問題不可行或成本無下界。提示可從演算法找到的下降方向出發，證明其中人工變數的方向分量為零。</li>
           <li>各舉一個例子說明 (c) 的兩種情況都可能發生。</li>
         </ol>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol type="a"><li>y=0 ⇒ Ax=b。若存在成本更低的可行 x′，將 (x′,0) 代回輔助問題也會更好，矛盾。</li><li>y≠0 ⇒ ∑yᵢ&gt;0。只要原問題可行，就有某個 (x′,0) 在 M 足夠大時更好，矛盾。</li><li>無界方向滿足 dₓ,dᵧ≥0、Adₓ+dᵧ=0。因 cᵀdₓ+M∑(dᵧ)ᵢ&lt;0 對任意大的 M 成立，必有 dᵧ=0。若有原始可行點 x⁰，沿 x⁰+tdₓ 可行且成本趨向 −∞。</li><li>可行無界例：min −x₁，x₁−x₂=0，取 x₁=x₂=t。不可行例：x₁−x₂=2、x₁−x₂+x₃=1 會導致 x₃=−1。各列加人工變數後，取 x₁=x₂=t、x₃=0、(y₁,y₂)=(2,1)，輔助成本 −t+3M 趨向 −∞。</li></ol>
+        </details>
       </article>
 
       <article>
@@ -135,6 +147,10 @@
           <li>說明修正單純形法會在有限次換基後停止。</li>
         </ol>
         <p><strong>(b) 題意提醒</strong>　原題以逆矩陣本身敘述，但這個規則一般能保證的是包含右側值的完整限制列。複習時可以一併判斷兩個命題。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol><li>記 rᵢ 為 [B⁻¹b | B⁻¹] 的第 i 列。選 rₗ/uₗ 為字典序最小的比值列。第零列加上 (−檢定數/uₗ)rₗ，故嚴格增加。</li><li>其他列更新為 rᵢ−uᵢrₗ/uₗ。若 uᵢ≤0，是加上非負倍的樞紐列。若 uᵢ&gt;0，由最小字典序比值可知更新後嚴格為正，因為不同列的逆矩陣部分線性獨立。</li><li>若只看逆矩陣，取 B=I、b=(1,2)ᵀ、u=(1,1)ᵀ，且進基檢定數為 −1。第一列離基後，第二條完整列是 (1,−1,1)，其中逆矩陣列 (−1,1) 字典序為負。</li><li>第零列嚴格增加，基底不會重複。基底數有限，故有限步停止。</li></ol>
+        </details>
       </article>
 
       <h3>Part 3｜一般習題</h3>
@@ -142,6 +158,10 @@
       <article>
         <h4>（1）人工變數離基（習題 3.24）</h4>
         <p>在 Phase I 中，證明人工變數一旦離基，就可以固定為零並從單純形表刪除該欄，仍能完成原問題的可行性判定。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol><li>人工變數 yₖ 離基時已是 0。固定 yₖ=0 並刪欄，目前基本解仍可行。</li><li>若原問題可行，(x,0) 在刪欄後仍達到 Phase I 目標值 0。反過來，目標 ∑yᵢ=0 代表所有人工變數皆為零，剩下的 x 就是原問題的可行解。</li></ol>
+        </details>
       </article>
 
       <article>
@@ -167,11 +187,19 @@
           <li>目前基本解可行，且 x₆ 可進基。當 x₆ 進基時，x₃ 離基。</li>
           <li>目前基本解可行，且 x₇ 可進基。當 x₇ 進基時，基本解與目標值都維持原值。</li>
         </ol>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol type="a"><li><strong>β≥0</strong>。基本變數的值為 (β,2,3)。</li><li><strong>β&lt;0 且 α≥0</strong>。第一列為 x₂+αx₄+x₅+3x₇=β。α≥0 使左邊只能非負。若 α&lt;0，可取 x₄=β/α 讓第一列成立，因此無法單靠此列判定無解。</li><li><strong>β≥0 且 min(δ,γ,ξ)&lt;0</strong>。這張表採 Cⱼ−Zⱼ，出現負值表示基底未通過最優性判定。</li><li><strong>β≥0、δ&lt;0、α≤0</strong>。選 x₄ 進基時，(α,−2,0)ᵀ 無正項，步長無上限。</li><li><strong>β≥0、γ&lt;0、η≥4/3</strong>。比較 2/η 與 3/2，需 η&gt;0 且 2/η≤3/2。等號時 x₃ 與 x₁ 平手。</li><li><strong>β=0 且 ξ&lt;0</strong>。x₇ 進基的步長是 min(β/3,3)=0，解與成本不變。</li></ol>
+        </details>
       </article>
 
       <article>
         <h4>（3）排列表欄以取得字典序正（習題 3.14）</h4>
         <p>給定一張可行的單純形表，說明如何重排欄位，使各限制列的第一個非零元素皆為正。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol><li>欄位重排為 [B⁻¹b | I | B⁻¹A<sub>N</sub>]，把基本欄依基底順序放在右側常數之後。</li><li>若該列右側值為正，第一個數已是正數。若右側值為零，第一個非零數是單位矩陣中的 1。</li></ol>
+        </details>
       </article>
     </section>
 
@@ -187,6 +215,10 @@
           <li>閱讀第 160–164 頁並整理筆記。</li>
         </ol>
         <p>兩份筆記合計至少一張 A4，並在需要時使用數學符號。</p>
+        <details class="solution">
+          <summary>閱讀重點</summary>
+          <ol><li>p.156–159：原始可行看 B⁻¹b≥0。最小化問題的對偶可行看 Zⱼ−Cⱼ≤0。兩者都成立便達最優。</li><li>p.156–159：選右側值為負的第 ℓ 列離基。若該列係數全非負，原問題無解。否則只看負係數欄，選 (Cⱼ−Zⱼ)/|āₗⱼ| 最小者進基。</li><li>p.160–164：只改 b，Z 列的係數不變。新右側若有負數，就可由舊基底開始做對偶單純形法。遇退化可用字典序防止循環。</li><li>p.160–164：每組基底決定原始基本解 B⁻¹b 與對偶基本解 pᵀ=c<sub>B</sub>ᵀB⁻¹。原始退化看基本變數是否有零值，對偶退化看非基本欄是否有零檢定數。</li></ol>
+        </details>
       </article>
 
       <h3>Part 2｜範例題</h3>
@@ -194,17 +226,29 @@
       <article>
         <h4>（1）一次可行性檢查求最優解（習題 4.3）</h4>
         <p>給定一個子程序，能在輸入一組線性不等式後回傳可行解，或判定該組不等式無解。對有最優解的線性規劃，設計一個只呼叫此子程序一次就能找出最優解的演算法。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <p>將原始可行、對偶可行、目標值相等放進同一組限制。</p><div class="math expression"><p>Ax=b，x≥0，Aᵀp≤c，cᵀx=bᵀp</p></div><p>將等式拆成兩條不等式，呼叫一次子程序。強對偶保證有解，弱對偶保證求出的 x 與 p 都是最優解。</p>
+        </details>
       </article>
 
       <article>
         <h4>（2）鞍點與原、對偶最優解（習題 4.10）</h4>
         <p>對原問題最小化 <span class="expression">cᵀx</span>，滿足 <span class="expression">Ax = b、x ≥ 0</span>，令拉格朗日函數 <span class="expression">L(x,p) = cᵀx + pᵀ(b − Ax)</span>。證明 <span class="expression">x*、p*</span> 分別為原問題及其對偶的最優解，若且唯若對任意 <span class="expression">x ≥ 0</span> 與任意 <span class="expression">p</span>，均成立：</p>
         <div class="math expression">L(x*,p) ≤ L(x*,p*) ≤ L(x,p*)</div>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol><li>最優 ⇒ 鞍點。由 Ax*=b 得 L(x*,p)=cᵀx*。由 c−Aᵀp*≥0 和強對偶，L(x,p*)≥bᵀp*=cᵀx*。</li><li>鞍點 ⇒ 最優。左側對任意 p 成立，迫使 Ax*=b。右側對任意 x≥0 成立，迫使 c−Aᵀp*≥0。取 x=0，得到 cᵀx*≤bᵀp*，再由弱對偶得到等號。</li></ol>
+        </details>
       </article>
 
       <article>
         <h4>（3）基本欄改變後的最優區間（習題 5.3）</h4>
         <p>考慮標準形線性規劃，矩陣 <span class="expression">A</span> 的各列線性獨立，且 <span class="expression">A₁,…,A<sub>m</sub></span> 構成最優基底。任取一個向量 <span class="expression">A₀</span>，將第一欄改成 <span class="expression">A₁ + δA₀</span>，其餘欄維持原值，得到 <span class="expression">B(δ)</span>。設閉區間 <span class="expression">[δ₁,δ₂]</span> 包含 0，而且在區間內 <span class="expression">det B(δ) ≠ 0</span>。證明其中 <span class="expression">B(δ)</span> 為最優基底的 <span class="expression">δ</span> 集合也是閉區間。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol><li>只改一欄，所以 det B(δ)=s+tδ。由克拉瑪法則，各基本變數與非基本欄檢定數都是 (u+vδ)/(s+tδ)。</li><li>分母在指定區間內符號固定。把可行與最優的非嚴格不等式清除分母後，每一條都是一次不等式。取交集得到包含 δ=0 的閉區間。</li></ol>
+        </details>
       </article>
 
       <h3>Part 3｜一般習題</h3>
@@ -219,11 +263,19 @@
           <p>−x₁ − x₂ + 2x₃ + x₄ = 6</p>
           <p>x₁ ≤ 0，x₂, x₃ ≥ 0，x₄ 為自由變數。</p>
         </div>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <p>原問題的三列決定 p₁≤0、p₂≥0、p₃ 自由。四個變數的符號依序決定對偶四條限制使用 ≥、≤、≤、=。</p><div class="math expression"><p>max 3p₂+6p₃</p><p>2p₁+3p₂−p₃≥1</p><p>3p₁+p₂−p₃≤−1</p><p>−p₁+4p₂+2p₃≤0</p><p>p₁−2p₂+p₃=0</p></div>
+        </details>
       </article>
 
       <article>
         <h4>（2）對稱矩陣與最優性（習題 4.4）</h4>
         <p>令 <span class="expression">A</span> 為對稱方陣。原問題為最小化 <span class="expression">cᵀx</span>，限制為 <span class="expression">Ax ≥ c、x ≥ 0</span>。若 <span class="expression">Ax* = c</span> 且 <span class="expression">x* ≥ 0</span>，證明 <span class="expression">x*</span> 是最優解。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <p>對偶為 max cᵀp，限制 Aᵀp≤c、p≥0。取 p=x*，由 Aᵀ=A 得 Aᵀp=c。雙方可行且成本 cᵀx*=cᵀp，由弱對偶即知 x* 最優。</p>
+        </details>
       </article>
 
       <article>
@@ -235,11 +287,19 @@
           <li>刪除原問題第 i 條等式，相當於在對偶加入 p<sub>i</sub> = 0。</li>
           <li>若原始單純形法達到無界判定條件，則對偶不可行。</li>
         </ol>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol type="a"><li><strong>True。</strong>若 x* 最優，原始單純形法採防循環規則時，改善方向只能走零步，故最後會在同一個 x* 得到對偶可行的最優基底。</li><li><strong>True。</strong>p=0 滿足 Phase I 的對偶限制 Aᵀp≤0、p≤1。</li><li><strong>True。</strong>令 pᵢ=0，目標式和各限制中與第 i 列相關的項就都消失。</li><li><strong>True。</strong>若對偶可行，弱對偶會給原問題成本一個有限下界，與成本無下界矛盾。</li></ol>
+        </details>
       </article>
 
       <article>
         <h4>（4）何時原問題與對偶相同？（習題 4.2）</h4>
         <p>考慮最小化 <span class="expression">cᵀx</span>，限制為 <span class="expression">Ax ≥ b、x ≥ 0</span>。寫出對偶並將其改寫為最小化形式。找出使兩個問題在變數重新命名後相同的 <span class="expression">A、b、c</span>，並給一組例子。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol><li>對偶是 max bᵀp、Aᵀp≤c、p≥0。改成 min −bᵀp、−Aᵀp≥−c、p≥0。</li><li>取方陣 A 且 A=−Aᵀ、c=−b，則兩邊形式相同。例如 A 的兩列為 (0,1)、(−1,0)，取 b=(1,−1)ᵀ、c=(−1,1)ᵀ。</li></ol>
+        </details>
       </article>
 
       <article>
@@ -250,6 +310,10 @@
           <li>若 <span class="expression">p ≥ 0、∑<sub>i</sub> p<sub>i</sub> = 1</span> 且 <span class="expression">pᵀA = 0</span>，證明 <span class="expression">v ≥ −pᵀb</span>。</li>
           <li>將 <span class="expression">v</span> 的最小化問題寫成線性規劃，再用對偶說明在 (a) 的限制下最大化 <span class="expression">−pᵀb</span> 所得到的值恰為 <span class="expression">v</span>。</li>
         </ol>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol type="a"><li>最大值 ≥ 加權平均 ∑pᵢ(aᵢᵀx−bᵢ)=−pᵀb。對 x 取最小值，得 v≥−pᵀb。</li><li>引入自由變數 t，改寫成 min t，限制 t𝟙−Ax≥−b。對偶是 max −pᵀb，限制 Aᵀp=0、𝟙ᵀp=1、p≥0。由強對偶，兩個最優值相等。</li></ol>
+        </details>
       </article>
 
       <article>
@@ -266,6 +330,10 @@
           <li>計算 <span class="expression">c<sub>B</sub>ᵀB(δ)⁻¹</span>，求基底最優的 <span class="expression">δ</span> 範圍。</li>
           <li>在基底最優範圍內，以 <span class="expression">δ</span> 表示最優成本。</li>
         </ol>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <ol type="a"><li>令 D=3δ−1。由二階矩陣反矩陣公式，B⁻¹b=(−2,16δ−2)ᵀ/D。第一項非負要求 D&lt;0，第二項非負再要求 δ≤1/8。</li><li>pᵀ=(−10,7−δ)/D。兩個非基本欄的 Zⱼ−Cⱼ 依序是 (2−36δ)/D、(7−δ)/D。由 D&lt;0，分子須皆非負，故最優範圍為 δ≤1/18。</li><li>最優成本 pᵀb=(12−16δ)/(3δ−1)，適用於 δ≤1/18。</li></ol>
+        </details>
       </article>
 
       <article>
@@ -278,6 +346,16 @@
           <p>x₁, x₂, x₃, x₄ ≥ 0</p>
         </div>
         <p>新增限制 <span class="expression">x₁ + x₂ = 3</span>。請建立課文所述的輔助問題，再用原始單純形法求解。計算時將 <span class="expression">M</span> 視為足夠大的正數。</p>
+        <details class="solution">
+          <summary>解題步驟與重點</summary>
+          <p>原解滿足 x₁+x₂=4。加人工變數 y≥0，令 x₁+x₂−y=3，目標加 My。用原表代換，得到 2x₃−x₄+y=1。</p>
+<div class="table-wrap" role="region" aria-label="起始表" tabindex="0"><table><caption>起始表</caption><thead><tr><th scope="col">基底</th><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">x₃</th><th scope="col">x₄</th><th scope="col">y</th><th scope="col">RHS</th></tr></thead><tbody><tr><th scope="row">x₁</th><td>1</td><td>0</td><td>−3</td><td>2</td><td>0</td><td>2</td></tr><tr><th scope="row">x₂</th><td>0</td><td>1</td><td>5</td><td>−3</td><td>0</td><td>2</td></tr><tr><th scope="row">y</th><td>0</td><td>0</td><td>2</td><td>−1</td><td>1</td><td>1</td></tr><tr><th scope="row">Zⱼ−Cⱼ</th><td>0</td><td>0</td><td>2M−2</td><td>−M−7</td><td>0</td><td>M−12</td></tr></tbody></table></div>
+<p>選正的 2M−2 對應 x₃ 進基。比值 2/5 小於 1/2，所以 x₂ 離基。</p>
+<div class="table-wrap" role="region" aria-label="第一次換基後" tabindex="0"><table><caption>第一次換基後</caption><thead><tr><th scope="col">基底</th><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">x₃</th><th scope="col">x₄</th><th scope="col">y</th><th scope="col">RHS</th></tr></thead><tbody><tr><th scope="row">x₁</th><td>1</td><td>3/5</td><td>0</td><td>1/5</td><td>0</td><td>16/5</td></tr><tr><th scope="row">x₃</th><td>0</td><td>1/5</td><td>1</td><td>−3/5</td><td>0</td><td>2/5</td></tr><tr><th scope="row">y</th><td>0</td><td>−2/5</td><td>0</td><td>1/5</td><td>1</td><td>1/5</td></tr><tr><th scope="row">Zⱼ−Cⱼ</th><td>0</td><td>(2−2M)/5</td><td>0</td><td>(M−41)/5</td><td>0</td><td>(M−56)/5</td></tr></tbody></table></div>
+<p>選正的 (M−41)/5 對應 x₄ 進基。比值 1 小於 16，所以 y 離基。</p>
+<div class="table-wrap" role="region" aria-label="最終表" tabindex="0"><table><caption>最終表</caption><thead><tr><th scope="col">基底</th><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">x₃</th><th scope="col">x₄</th><th scope="col">y</th><th scope="col">RHS</th></tr></thead><tbody><tr><th scope="row">x₁</th><td>1</td><td>1</td><td>0</td><td>0</td><td>−1</td><td>3</td></tr><tr><th scope="row">x₃</th><td>0</td><td>−1</td><td>1</td><td>0</td><td>3</td><td>1</td></tr><tr><th scope="row">x₄</th><td>0</td><td>−2</td><td>0</td><td>1</td><td>5</td><td>1</td></tr><tr><th scope="row">Zⱼ−Cⱼ</th><td>0</td><td>−16</td><td>0</td><td>0</td><td>41−M</td><td>−3</td></tr></tbody></table></div>
+<p>目標列的係數皆 ≤0。取非基本變數 x₂=y=0，得 <strong>x*=(3,0,1,1)，最小成本 −3</strong>。表中 Zⱼ−Cⱼ 列的 RHS 記錄當前成本。</p>
+        </details>
       </article>
     </section>
   </main>
