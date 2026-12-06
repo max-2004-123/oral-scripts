@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="線性規劃作業 2-2 與作業 3 的繁中複習題，含單純形表、對偶與敏感度分析。">
+  <title>線性規劃考題｜作業 2-2 與作業 3</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182b29;
+      --muted: #4a625d;
+      --accent: #145c50;
+      --line: #d2dfdb;
+      --paper: #fff;
+      --tint: #ebf4ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f7f9f7;
+      font: 1rem/1.75 system-ui, "Noto Sans TC", sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+    .hero { background: var(--tint); border-block-end: 1px solid var(--line); padding: 3rem 0 2.5rem; }
+    .hero p, footer { color: var(--muted); }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1.14; margin-bottom: .6rem; }
+    h2 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.3; margin-bottom: .5rem; }
+    h3 { margin: 2rem 0 .7rem; font-size: 1.1rem; color: var(--accent); }
+    h4 { font-size: 1.07rem; line-height: 1.5; margin-bottom: .65rem; }
+    p, ol { margin-bottom: .85rem; }
+    ol { padding-inline-start: 1.8rem; }
+    li + li { margin-top: .25rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
+    nav a {
+      border: 1px solid #8faea6;
+      border-radius: .35rem;
+      background: var(--paper);
+      padding: .35rem .8rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    nav a:hover { background: #dbebe2; }
+    main { padding-block: 2rem; }
+    section { scroll-margin-top: 1rem; }
+    section + section { margin-top: 3.5rem; border-top: 2px solid var(--line); padding-top: 2rem; }
+    section > p { color: var(--muted); }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      padding: clamp(.95rem, 3vw, 1.65rem);
+      margin-bottom: .8rem;
+    }
+    article > :last-child { margin-bottom: 0; }
+    .math {
+      padding: .65rem .9rem;
+      border-inline-start: 3px solid #7cac9c;
+      background: var(--tint);
+      margin: .65rem 0 .9rem;
+      overflow-x: auto;
+    }
+    .math p { margin: 0; }
+    .expression { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 1.12em; }
+    .table-wrap { overflow-x: auto; margin-block: .85rem; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; color: var(--muted); margin-bottom: .25rem; }
+    th, td { border: 1px solid var(--line); text-align: center; padding: .28rem .45rem; white-space: nowrap; }
+    th { background: var(--tint); }
+    footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; font-size: .9rem; }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      .wrap { width: 100%; }
+      .hero { padding: 0 0 .75rem; }
+      h1 { font-size: 23pt; }
+      nav { display: none; }
+      main { padding-block: .6rem; }
+      section + section { break-before: page; margin: 0; padding-top: 0; border: 0; }
+      h2, h3, h4 { break-after: avoid; }
+      article, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>線性規劃考題</h1>
+      <p>作業 2-2 與作業 3｜繁中複習題</p>
+      <nav aria-label="作業索引">
+        <a href="#hw2-2">作業 2-2</a>
+        <a href="#hw3">作業 3</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="hw2-2" aria-labelledby="hw2-title">
+      <h2 id="hw2-title">作業 2-2</h2>
+      <p>單純形法、人工變數與字典序</p>
+
+      <h3>Part 1｜閱讀筆記</h3>
+      <article>
+        <h4>（1）單純形法的計算效率</h4>
+        <p>閱讀第 3.7 節（第 124–128 頁）後整理筆記，至少一張 A4，並在需要時使用數學符號。</p>
+      </article>
+
+      <h3>Part 2｜範例題</h3>
+      <p>用自己的話分析每題背後的概念、推理或解題策略。</p>
+      <article>
+        <h4>（1）Big-M 法（習題 3.26）</h4>
+        <p>原問題為最小化 <span class="expression">cᵀx</span>，限制為 <span class="expression">Ax = b、x ≥ 0</span>。假設 <span class="expression">b ≥ 0</span>，以 <span class="expression">y</span> 作為人工變數，將 <span class="expression">M</span> 視為未指定數值的極大正參數。</p>
+        <div class="math">
+          <p class="expression">min cᵀx + M ∑<sub>i</sub> y<sub>i</sub></p>
+          <p class="expression">Ax + y = b，x, y ≥ 0</p>
+        </div>
+        <ol type="a">
+          <li>若演算法求得輔助問題的最優解且 <span class="expression">y = 0</span>，證明其中的 <span class="expression">x</span> 是原問題的最優解。</li>
+          <li>若求得輔助問題的最優解且 <span class="expression">y ≠ 0</span>，證明原問題不可行。</li>
+          <li>若輔助問題的成本無下界，證明原問題不可行或成本無下界。提示可從演算法找到的下降方向出發，證明其中人工變數的方向分量為零。</li>
+          <li>各舉一個例子說明 (c) 的兩種情況都可能發生。</li>
+        </ol>
+      </article>
+
+      <article>
+        <h4>（2）字典序與修正單純形法（習題 3.16）</h4>
+        <p>設目前基本解可行，且基底逆矩陣 <span class="expression">B⁻¹</span> 的每列皆為字典序正。任選檢定數小於零的變數 <span class="expression">x<sub>j</sub></span> 進基，令 <span class="expression">u = B⁻¹A<sub>j</sub></span>。對每個 <span class="expression">u<sub>i</sub> &gt; 0</span>，取下式的第 <span class="expression">i</span> 列除以 <span class="expression">u<sub>i</sub></span>，以字典序最小的一列決定離基變數。</p>
+        <div class="math expression">[ B⁻¹b | B⁻¹ ]</div>
+        <ol type="a">
+          <li>證明第零列 <span class="expression">(−c<sub>B</sub>ᵀB⁻¹b, −c<sub>B</sub>ᵀB⁻¹)</span> 在每次換基後依字典序嚴格增加。</li>
+          <li>原題要求證明 <span class="expression">B⁻¹</span> 的每列在整個演算法中皆維持字典序正。</li>
+          <li>說明修正單純形法會在有限次換基後停止。</li>
+        </ol>
+        <p><strong>(b) 題意提醒</strong>　原題以逆矩陣本身敘述，但這個規則一般能保證的是包含右側值的完整限制列。複習時可以一併判斷兩個命題。</p>
+      </article>
+
+      <h3>Part 3｜一般習題</h3>
+      <p>請列出推導與計算過程。</p>
+      <article>
+        <h4>（1）人工變數離基（習題 3.24）</h4>
+        <p>在 Phase I 中，證明人工變數一旦離基，就可以固定為零並從單純形表刪除該欄，仍能完成原問題的可行性判定。</p>
+      </article>
+
+      <article>
+        <h4>（2）單純形表的參數範圍（習題 3.20）</h4>
+        <p>考慮標準形最小化問題。基本變數依序為 <span class="expression">x₂、x₃、x₁</span>，表中的 <span class="expression">α、β、γ、δ、η、ξ</span> 為未知參數。分別求各小題成立的參數範圍。</p>
+        <div class="table-wrap" role="region" aria-label="可橫向捲動的單純形表" tabindex="0">
+          <table>
+            <caption>初始表，以 C<sub>j</sub> − Z<sub>j</sub> 為檢定數</caption>
+            <thead><tr><th scope="col">列</th><th scope="col">右側</th><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">x₃</th><th scope="col">x₄</th><th scope="col">x₅</th><th scope="col">x₆</th><th scope="col">x₇</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">檢定數</th><td>0</td><td>0</td><td>0</td><td>0</td><td>δ</td><td>3</td><td>γ</td><td>ξ</td></tr>
+              <tr><th scope="row">x₂</th><td>β</td><td>0</td><td>1</td><td>0</td><td>α</td><td>1</td><td>0</td><td>3</td></tr>
+              <tr><th scope="row">x₃</th><td>2</td><td>0</td><td>0</td><td>1</td><td>−2</td><td>2</td><td>η</td><td>−1</td></tr>
+              <tr><th scope="row">x₁</th><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td><td>−1</td><td>2</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol type="a">
+          <li>可以直接用此表開始 Phase II。</li>
+          <li>僅由檢定數列下方的第一條限制，即可判定原問題不可行。</li>
+          <li>目前基本解可行，但目前的基底不是最優基底。</li>
+          <li>目前基本解可行，且第一次迭代即可判定成本為 −∞。</li>
+          <li>目前基本解可行，且 x₆ 可進基。當 x₆ 進基時，x₃ 離基。</li>
+          <li>目前基本解可行，且 x₇ 可進基。當 x₇ 進基時，基本解與目標值都維持原值。</li>
+        </ol>
+      </article>
+
+      <article>
+        <h4>（3）排列表欄以取得字典序正（習題 3.14）</h4>
+        <p>給定一張可行的單純形表，說明如何重排欄位，使各限制列的第一個非零元素皆為正。</p>
+      </article>
+    </section>
+
+    <section id="hw3" aria-labelledby="hw3-title">
+      <h2 id="hw3-title">作業 3</h2>
+      <p>對偶、對偶單純形法與敏感度分析</p>
+
+      <h3>Part 1｜閱讀筆記</h3>
+      <article>
+        <h4>第 4.5 節｜對偶單純形法</h4>
+        <ol>
+          <li>閱讀第 156–159 頁並整理筆記。</li>
+          <li>閱讀第 160–164 頁並整理筆記。</li>
+        </ol>
+        <p>兩份筆記合計至少一張 A4，並在需要時使用數學符號。</p>
+      </article>
+
+      <h3>Part 2｜範例題</h3>
+      <p>用自己的話分析每題背後的概念、推理或解題策略。</p>
+      <article>
+        <h4>（1）一次可行性檢查求最優解（習題 4.3）</h4>
+        <p>給定一個子程序，能在輸入一組線性不等式後回傳可行解，或判定該組不等式無解。對有最優解的線性規劃，設計一個只呼叫此子程序一次就能找出最優解的演算法。</p>
+      </article>
+
+      <article>
+        <h4>（2）鞍點與原、對偶最優解（習題 4.10）</h4>
+        <p>對原問題最小化 <span class="expression">cᵀx</span>，滿足 <span class="expression">Ax = b、x ≥ 0</span>，令拉格朗日函數 <span class="expression">L(x,p) = cᵀx + pᵀ(b − Ax)</span>。證明 <span class="expression">x*、p*</span> 分別為原問題及其對偶的最優解，若且唯若對任意 <span class="expression">x ≥ 0</span> 與任意 <span class="expression">p</span>，均成立：</p>
+        <div class="math expression">L(x*,p) ≤ L(x*,p*) ≤ L(x,p*)</div>
+      </article>
+
+      <article>
+        <h4>（3）基本欄改變後的最優區間（習題 5.3）</h4>
+        <p>考慮標準形線性規劃，矩陣 <span class="expression">A</span> 的各列線性獨立，且 <span class="expression">A₁,…,A<sub>m</sub></span> 構成最優基底。任取一個向量 <span class="expression">A₀</span>，將第一欄改成 <span class="expression">A₁ + δA₀</span>，其餘欄維持原值，得到 <span class="expression">B(δ)</span>。設閉區間 <span class="expression">[δ₁,δ₂]</span> 包含 0，而且在區間內 <span class="expression">det B(δ) ≠ 0</span>。證明其中 <span class="expression">B(δ)</span> 為最優基底的 <span class="expression">δ</span> 集合也是閉區間。</p>
+      </article>
+
+      <h3>Part 3｜一般習題</h3>
+      <p>請列出推導與計算過程。是非題須說明判斷理由。</p>
+      <article>
+        <h4>（1）寫出對偶問題（習題 4.1）</h4>
+        <p>寫出下列線性規劃的對偶，包括目標函數、限制式及對偶變數的符號限制。</p>
+        <div class="math expression">
+          <p>min x₁ − x₂</p>
+          <p>2x₁ + 3x₂ − x₃ + x₄ ≤ 0</p>
+          <p>3x₁ + x₂ + 4x₃ − 2x₄ ≥ 3</p>
+          <p>−x₁ − x₂ + 2x₃ + x₄ = 6</p>
+          <p>x₁ ≤ 0，x₂, x₃ ≥ 0，x₄ 為自由變數。</p>
+        </div>
+      </article>
+
+      <article>
+        <h4>（2）對稱矩陣與最優性（習題 4.4）</h4>
+        <p>令 <span class="expression">A</span> 為對稱方陣。原問題為最小化 <span class="expression">cᵀx</span>，限制為 <span class="expression">Ax ≥ c、x ≥ 0</span>。若 <span class="expression">Ax* = c</span> 且 <span class="expression">x* ≥ 0</span>，證明 <span class="expression">x*</span> 是最優解。</p>
+      </article>
+
+      <article>
+        <h4>（3）對偶與單純形法的是非題（習題 4.5）</h4>
+        <p>設原問題為標準形最小化問題，且矩陣 <span class="expression">A</span> 的各列線性獨立。逐項判斷並給出證明或反例。</p>
+        <ol type="a">
+          <li>設 x* 為基本可行解。若每一組對應 x* 的基底所產生的對偶基本解皆不可行，則原問題的最優成本嚴格小於 cᵀx*。</li>
+          <li>單純形法 Phase I 所用問題的對偶一定可行。</li>
+          <li>刪除原問題第 i 條等式，相當於在對偶加入 p<sub>i</sub> = 0。</li>
+          <li>若原始單純形法達到無界判定條件，則對偶不可行。</li>
+        </ol>
+      </article>
+
+      <article>
+        <h4>（4）何時原問題與對偶相同？（習題 4.2）</h4>
+        <p>考慮最小化 <span class="expression">cᵀx</span>，限制為 <span class="expression">Ax ≥ b、x ≥ 0</span>。寫出對偶並將其改寫為最小化形式。找出使兩個問題在變數重新命名後相同的 <span class="expression">A、b、c</span>，並給一組例子。</p>
+      </article>
+
+      <article>
+        <h4>（5）分段線性函數與對偶（習題 4.7）</h4>
+        <p>令 <span class="expression">a<sub>i</sub>ᵀ</span> 為矩陣 <span class="expression">A</span> 的第 <span class="expression">i</span> 列，並假設下式的最優值 <span class="expression">v</span> 有限。</p>
+        <div class="math expression">v = min<sub>x ∈ ℝⁿ</sub> max<sub>1 ≤ i ≤ m</sub> (a<sub>i</sub>ᵀx − b<sub>i</sub>)</div>
+        <ol type="a">
+          <li>若 <span class="expression">p ≥ 0、∑<sub>i</sub> p<sub>i</sub> = 1</span> 且 <span class="expression">pᵀA = 0</span>，證明 <span class="expression">v ≥ −pᵀb</span>。</li>
+          <li>將 <span class="expression">v</span> 的最小化問題寫成線性規劃，再用對偶說明在 (a) 的限制下最大化 <span class="expression">−pᵀb</span> 所得到的值恰為 <span class="expression">v</span>。</li>
+        </ol>
+      </article>
+
+      <article>
+        <h4>（6）改變基本欄中的係數（習題 5.4）</h4>
+        <p>以例 5.1 的下列模型為起點，將第一條限制中 <span class="expression">x₁</span> 的係數從 3 改為 <span class="expression">3 + δ</span>，保留 <span class="expression">x₁、x₂</span> 為基本變數。令新基底矩陣為 <span class="expression">B(δ)</span>。</p>
+        <div class="math expression">
+          <p>min −5x₁ − x₂ + 12x₃</p>
+          <p>(3 + δ)x₁ + 2x₂ + x₃ = 10</p>
+          <p>5x₁ + 3x₂ + x₄ = 16</p>
+          <p>x₁, x₂, x₃, x₄ ≥ 0</p>
+        </div>
+        <ol type="a">
+          <li>計算 <span class="expression">B(δ)⁻¹b</span>，求基底可行的 <span class="expression">δ</span> 範圍。</li>
+          <li>計算 <span class="expression">c<sub>B</sub>ᵀB(δ)⁻¹</span>，求基底最優的 <span class="expression">δ</span> 範圍。</li>
+          <li>在基底最優範圍內，以 <span class="expression">δ</span> 表示最優成本。</li>
+        </ol>
+      </article>
+
+      <article>
+        <h4>（7）新增等式後用原始單純形法求解（習題 5.1）</h4>
+        <p>考慮例 5.1 的原模型。已知 <span class="expression">x₁、x₂</span> 構成最優基底，且一組最優解為 <span class="expression">(2,2,0,0)</span>。</p>
+        <div class="math expression">
+          <p>min −5x₁ − x₂ + 12x₃</p>
+          <p>3x₁ + 2x₂ + x₃ = 10</p>
+          <p>5x₁ + 3x₂ + x₄ = 16</p>
+          <p>x₁, x₂, x₃, x₄ ≥ 0</p>
+        </div>
+        <p>新增限制 <span class="expression">x₁ + x₂ = 3</span>。請建立課文所述的輔助問題，再用原始單純形法求解。計算時將 <span class="expression">M</span> 視為足夠大的正數。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>題目依先前的作業紀錄重新編寫。教材為 Dimitris Bertsimas 與 John N. Tsitsiklis 的 <cite>Introduction to Linear Optimization</cite>。</p>
+  </footer>
+</body>
+</html>
