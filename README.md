@@ -36,3 +36,7 @@
 
 - [UNISON 紫式決策分析與風險決策補充 HTML](人工智慧/UNISON_紫式決策分析與風險決策補充.html)：六階段架構、SMART／AHP、貝氏更新、資訊價值及鑽油例題；可下載離線閱讀。
 - [UNISON 補充筆記 Markdown](人工智慧/UNISON_紫式決策分析與風險決策補充.md)。
+
+## AAAI-26 生成影像偏好研究
+
+[英中逐頁講稿](2026-aaai/script.md) · [HTML 閱讀版](2026-aaai/script.html)
