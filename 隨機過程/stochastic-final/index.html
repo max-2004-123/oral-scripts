@@ -1,0 +1,235 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隨機過程｜L4・L5 圖解與 Quiz 5–7</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:76px}body{margin:0;color:#172e43;background:#faf9f4;font:17px/1.85 system-ui,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}header,nav{background:#123347;color:white}header>div,nav>div,main{max-width:1120px;margin:auto;padding:0 28px}header>div{display:flex;align-items:center;justify-content:space-between;padding-block:48px}header svg{width:41%}h1{font-size:clamp(37px,5vw,62px);margin:10px 0;line-height:1.25}header small,nav a:hover{color:#8de8d6}small,aside b{letter-spacing:.1em;font-weight:700;color:#157469;font-size:14px}nav{position:sticky;top:0;z-index:3;border-top:1px solid #ffffff33}nav>div{display:flex;gap:24px;overflow:auto;white-space:nowrap;padding-block:12px}nav a{color:white;text-decoration:none;font-weight:bold;font-size:15px}main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:50px;padding-bottom:100px}aside{position:sticky;top:68px;height:fit-content;max-height:86vh;overflow:auto;padding:22px 0;font-size:15px}aside a{display:block;padding:5px 0;text-decoration:none;color:#395064}aside a:hover,a{color:#006e68}aside b{display:block;margin-top:12px}section{padding:34px 0;border-bottom:1px solid #ced9d7}h2,h3{line-height:1.44;margin:8px 0 16px}h2{font-size:28px}h3{margin-top:26px;font-size:20px}p{margin:12px 0}figure,details{margin:18px 0 0;border:1px solid #d6dfdc;padding:18px 22px;background:white;border-radius:12px}figure{margin-bottom:20px}svg{display:block;width:100%;max-height:300px}figcaption,footer,.muted{font-size:15px;color:#496073}figcaption{margin-top:12px}.eq{background:#e3f2ed;color:#084c49;padding:13px 18px;margin:16px 0;border-left:4px solid #12867c;font:19px/1.8 Cambria,"Times New Roman",serif}summary,button{cursor:pointer;color:#08695e;font-weight:bold}button{background:#fff;border:1px solid #baccce;padding:9px 12px;border-radius:7px;font-size:15px}label{display:flex;align-items:center;gap:10px;font-size:15px;margin:8px 0}input{accent-color:#087569;min-width:0;flex:1}output{font-weight:bold;color:#a4421a}td,th{padding:10px;border-bottom:1px solid #d6dfdc;text-align:left}table{border-collapse:collapse;width:100%;font-size:16px}th{background:#e3f2ed}footer{margin-top:32px}.q h3{margin-top:14px}.q small{color:#a4421a}
+@media(max-width:850px){aside{display:none}main{display:block}header>div,nav>div,main{padding-inline:18px}nav>div{gap:16px}header>div{display:block;padding-block:24px}header svg{width:100%;max-height:148px}figure,details{padding:13px}h2{font-size:24px}td,th{padding:6px}body{font-size:16px}}
+@media print{nav,aside,button,input,header svg{display:none}main,header>div{display:block;padding:0}header,body{background:white;color:black;font-size:11pt}figure,.eq,tr,h2,h3{break-inside:avoid}h2,h3,summary{break-after:avoid}section{padding:12px 0}details{border:none;padding:0}a{color:inherit;text-decoration:none}}
+</style>
+<header id="top"><div><div><small>STOCHASTIC PROCESSES　 /　下半學期</small><h1>隨機過程</h1>從等待時間、事件次數，到系統狀態<br>講義 L4 · L5　／　小考 5–7 共 12 題</div>
+<svg viewBox="0 0 400 170" role="img" aria-label="五個事件在時間軸上形成累積次數階梯"><path stroke="#ffffff32" d="M20 32H376M20 60H376M20 88H376M20 116H376M20 144H376"/><path fill="none" stroke="#85e0cc" stroke-width="4" d="M20 144H74V116H110V88H211V60H246V32H339V4H379"/><g fill="#ffc273"><circle cx="74" cy="116" r="5"/><path stroke="#ffc273" stroke-dasharray="3 5" d="M74 116V148"/><circle cx="110" cy="88" r="5"/><path stroke="#ffc273" stroke-dasharray="3 5" d="M110 88V148"/><circle cx="211" cy="60" r="5"/><path stroke="#ffc273" stroke-dasharray="3 5" d="M211 60V148"/><circle cx="246" cy="32" r="5"/><path stroke="#ffc273" stroke-dasharray="3 5" d="M246 32V148"/><circle cx="339" cy="4" r="5"/><path stroke="#ffc273" stroke-dasharray="3 5" d="M339 4V148"/></g><text x="20" y="24" fill="white">N(t)</text><text x="373" y="164" fill="white">t</text></svg></div></header>
+<nav><div><a href="#top">總覽</a><a href="#exp">L4</a><a href="#chain">L5</a><a href="#q5">Quiz 5</a><a href="#q6">Quiz 6</a><a href="#q7">Quiz 7</a><a href="#test">自測</a></div></nav><main><aside><a href="#guide">先看題目在問什麼</a><b>L4　等待與計數</b><a href="#exp">01　指數分配與無記憶性</a><a href="#race">02　先完成、都完成、依序做</a><a href="#count">03　事件次數與到達時刻</a><a href="#split">04　合流、分流與時間抽樣</a><a href="#nh">05　變動速率與隨機總量</a><b>L5　連續時間鏈</b><a href="#chain">06　從狀態圖寫出 Q</a><a href="#bd">07　生滅過程與首達時間</a><a href="#trans">08　前向、後向與暫態機率</a><a href="#steady">09　長期機率與維修模型</a><b>小考詳解</b><a href="#q5">Quiz 5　指數競賽</a><a href="#q6">Quiz 6　到達與中斷</a><a href="#q7">Quiz 7　分流與阻塞</a><b>複習</b><a href="#test">自測與答案</a></aside><article><section id="guide"><small>讀題指南</small><h2>先看題目在問什麼</h2><p>同一間銀行，每小時平均來 6 人。問下一位顧客何時來、半小時內來幾人、半小時後還有幾人在排隊，分別需要三種模型。最後一題還要知道服務速度、櫃員人數與初始狀態。</p>
+<table><tr><th>題目的關鍵字</th><th>先寫下的事件或模型</th><th>練習</th></tr><tr><td>還要等、已經等</td><td>剩餘時間 X−s｜X>s</td><td><a href="#p51">5-1</a></td></tr><tr><td>最先、誰先完成</td><td>min 與速率占比</td><td><a href="#p54">5-4</a></td></tr><tr><td>依序完成、途中被打斷</td><td>各階段都要成功</td><td><a href="#p61">6-1</a></td></tr><tr><td>失敗後重新開始</td><td>條件期望與遞迴</td><td><a href="#p62">6-2</a></td></tr><tr><td>兩個元件一起存活</td><td>拆回獨立的衝擊來源</td><td><a href="#p64">6-4</a></td></tr><tr><td>分類、已知總數</td><td>Poisson 分流與二項分配</td><td><a href="#p73">7-3</a></td></tr><tr><td>兩件事都完成才能走</td><td>max 與重疊時間</td><td><a href="#p74">7-4</a></td></tr></table>
+<h3>解題前要會的三件事</h3>
+<p>① 條件機率 P(A｜B) = P(A∩B)/P(B)，分母必須大於零。只有獨立時，交集才能直接乘兩個邊際機率。</p>
+<p>② 把所有可能分成互斥且完整的情況 Bᵢ，則 E[X] = Σᵢ P(Bᵢ) E[X｜Bᵢ]。例如先問哪個櫃員會空出來，再算被他服務要多久。</p>
+<p>③ E[X+Y] = E[X]+E[Y] 不要求獨立。變異數相加則須注意共變異數。非負等待時間還能用尾積分 E[X] = ∫₀^∞ P(X>u) du，因為每段 du 只有等到 u 的人才會經歷。</p></section>
+<section id="exp"><small>L4　02–19　／　EXPONENTIAL</small><h2>01　指數分配與無記憶性</h2><p>令 X 是下一次事件前的等待時間。X ∼ Exp(λ) 採用速率參數，λ 的單位是每單位時間幾次。每小時 6 次代表平均等 1/6 小時，也就是 10 分鐘。</p>
+<div class="eq">t ≥ 0　　S(t) = P(X > t) = e<sup>−λt</sup><br>F(t) = 1 − S(t)　　f(t) = F′(t) = λe<sup>−λt</sup><br>E[X] = 1/λ　　Var(X) = 1/λ²</div>
+<p>尾積分給出 ∫₀^∞ e<sup>−λt</sup> dt = 1/λ。同理 E[X²] = ∫₀^∞ 2t e<sup>−λt</sup> dt = 2/λ²，減去平均的平方就得到變異數。密度 f(t) 要在區間上積分才是機率。</p>
+<figure id="surv"></figure>
+<h3>已經等很久，為什麼還要再等一樣久？</h3>
+<p>已等 s 仍沒等到，樣本空間只剩 X>s。再等超過 t 的人必然也等過 s，所以條件機率的分子就是 S(s+t)。</p>
+<div class="eq">P(X > s+t｜X > s) = e<sup>−λ(s+t)</sup> / e<sup>−λs</sup> = e<sup>−λt</sup></div>
+<p>因此剩餘時間仍為 Exp(λ)，但條件下的總時間平均是 s+1/λ。試做 <a href="#p51">5-1 維修</a>。</p>
+<h3>理賠與存貨如何用同一個尾積分？</h3>
+<p>損失 X 超過自負額 d 才賠。發生理賠的機率是 e<sup>−λd</sup>，一旦超過，平均多出 1/λ，故平均理賠 E[(X−d)⁺] = e<sup>−λd</sup>/λ。這裡 z⁺ = max(z,0)。</p>
+<p>需求 X、備貨 q 時，售出量 min(X,q) = X−(X−q)⁺。每單位售價 s、成本 c，若 s>c>0，平均利潤為 s(1−e<sup>−λq</sup>)/λ−cq。微分令 s e<sup>−λq</sup> = c，得 q* = ln(s/c)/λ。若剩貨退回得 r、缺貨罰 p，邊際收益變成 (s+p−r)e<sup>−λq</sup>−(c−r)。</p>
+<h3>混合指數為什麼會失去無記憶性？</h3>
+<p>先抽類型 i（機率 pᵢ），再等 Exp(λᵢ)，稱為 hyperexponential。尾機率是 Σ pᵢ e<sup>−λᵢt</sup>，平均為 Σ pᵢ/λᵢ。等了 s 仍未結束的樣本中，各類權重正比於 pᵢ e<sup>−λᵢs</sup>。不同速率下，慢的類型會逐漸占多數。</p></section>
+<section id="race"><small>L4　20–34　／　COMPETING CLOCKS</small><h2>02　先完成、都完成、依序做</h2><p>設 X、Y 獨立，速率分別為 a、b。畫時間線之前，先找出何時可以停止計時。</p>
+<figure><svg viewBox="0 0 400 168" role="img" aria-label="兩工作同時開始分別耗時二和五，最早完成需二、都完成需五，串聯需七"><g fill="#173548" font-size="15"><text x="5" y="26">工作 X</text><text x="5" y="65">工作 Y</text><text x="5" y="137">依序做</text><text x="131" y="97">先完 2</text><text x="254" y="97">都完 5</text><text x="335" y="163">合計 7</text></g><path stroke="#168577" stroke-width="18" d="M75 20H155M75 131H155"/><path stroke="#e38a44" stroke-width="18" d="M75 59H275M155 131H355"/><path stroke="#385571" stroke-dasharray="4" d="M155 4V80M275 4V80"/></svg><figcaption>同一組實現值 X=2、Y=5。重疊的時間只能算一次。</figcaption></figure>
+<h3>同時開始，任一完成就停</h3>
+<p>最小值大於 t 等價於兩者都大於 t。獨立讓尾機率相乘，得到 e<sup>−(a+b)t</sup>。若想知道 X 是否先完成，就固定 X 在 x 完成，要求 Y 仍沒完成。</p>
+<div class="eq">P(X &lt; Y) = ∫₀^∞ ae<sup>−ax</sup>e<sup>−bx</sup> dx = a/(a+b)<br>E[min(X,Y)] = 1/(a+b)</div>
+<p>聯合密度 ae<sup>−(a+b)x</sup> 可拆成 a/(a+b) 乘最短時間的密度，所以誰贏與等多久獨立。多個時鐘時，分母改成全部速率之和。</p>
+<h3>同時開始，兩者都要完成</h3>
+<p>逐次觀察都有 max+min = X+Y，取期望便得到下式。這也是 <a href="#p74">7-4 串聯阻塞</a> 的捷徑。</p>
+<div class="eq">E[max(X,Y)] = 1/a + 1/b − 1/(a+b)</div>
+<h3>接力完成才停</h3>
+<p>先用完第一顆電池才啟用第二顆。固定第一顆撐 u，第二顆就要撐 t−u。對所有分法積分稱為卷積。</p>
+<div class="eq">f<sub>X+Y</sub>(t) = ∫₀ᵗ ae<sup>−au</sup> be<sup>−b(t−u)</sup> du<br>= ab(e<sup>−at</sup>−e<sup>−bt</sup>)/(b−a)　(a ≠ b)</div>
+<p>講義電池平均 1、2 小時，代 a=1、b=0.5，得密度 e<sup>−t/2</sup>−e<sup>−t</sup>，平均 3 小時。若 a=b，直接積分得 a²t e<sup>−at</sup>。同速率 n 段獨立相加就是 Erlang。</p></section>
+<section id="count"><small>L4　35–43、57–61　／　POISSON</small><h2>03　事件次數與到達時刻</h2><p>N(t) 從 0 開始，每次事件讓累計值增加 1。齊次 Poisson 過程有獨立增量（不重疊區間的次數獨立）與平穩增量（分布只看區間長度）。N(2) 和 N(3) 共享前兩個時間單位，所以並不獨立。</p>
+<p>長度 h 很小時，一次事件機率為 λh+o(h)，兩次以上為 o(h)，其中 o(h)/h → 0。把 t 切成 m 小格，用二項分配近似，讓 m 趨近無窮，就得到</p>
+<div class="eq">P(N(t)=k) = e<sup>−λt</sup>(λt)ᵏ/k!　　E[N(t)] = Var(N(t)) = λt</div>
+<figure id="pois"></figure>
+<h3>把「等到第 n 次」改寫成「至少 n 次」</h3>
+<p>第 1 次還沒來，就是 N(t)=0，所以 P(T₁>t)=e<sup>−λt</sup>。各次間隔 Tᵢ 獨立同分布。第 n 次到達時刻 Sₙ = T₁+⋯+Tₙ，平均 n/λ、變異數 n/λ²。</p>
+<div class="eq">P(Sₙ ≤ t) = P(N(t) ≥ n) = 1 − Σ<sub>k=0</sub><sup>n−1</sup> e<sup>−λt</sup>(λt)ᵏ/k!<br>f<sub>Sₙ</sub>(t) = λⁿ t<sup>n−1</sup>e<sup>−λt</sup>/(n−1)!</div>
+<p>每小時 6 人，半小時內等到第 2 人的機率 = 1−e⁻³(1+3) ≈ 0.8009。少於兩人包括零人與一人。</p>
+<h3>如果已知總數</h3>
+<p>給定 N(t)=n，這 n 個時刻像把 n 個獨立 Uniform(0,t) 樣本從小排到大。在 0&lt;s₁&lt;…&lt;sₙ&lt;t 內聯合密度為 n!/tⁿ，因為有 n! 種原始排列。第一個時刻偏早，P(S₁>u｜N(t)=n)=(1−u/t)ⁿ。長度 u 的子區間內次數為 Bin(n,u/t)。</p></section>
+<section id="split"><small>L4　44–56、62–79　／　THINNING</small><h2>04　合流、分流與時間抽樣</h2><p>獨立 Poisson 車流合併後，區間內次數相加，速率為 λ₁+λ₂。下一輛來自第一條路的機率 p=λ₁/(λ₁+λ₂)。每次重新競賽，所以第一路先達 n 輛、第二路尚未達 m 輛，等價於合流前 n+m−1 輛中至少 n 輛屬第一路。用 Bin(n+m−1,p) 算右尾。</p>
+<h3>總數固定了嗎？</h3>
+<p>反過來，每次到達獨立地以機率 p 分到 A，其餘到 B。給定總數 n，A 有 k 次的機率是二項機率。若總數也隨機，把它乘回去，令 m=λt，就能看出獨立性。</p>
+<div class="eq">P(A=k,B=j) = P(N=k+j) C(k+j,k)pᵏ(1−p)ʲ<br>= [e<sup>−mp</sup>(mp)ᵏ/k!] [e<sup>−m(1−p)</sup>(m(1−p))ʲ/j!]</div>
+<p>未固定總數時，兩類獨立。固定總數後，知道 A 就知道 B。集點題若每次獨立得到一種貼紙，各類首達時間獨立，所以 t 前集齊機率是 ∏ᵢ(1−e<sup>−λpᵢt</sup>)。比較 <a href="#p73">7-3 四種車</a>。</p>
+<h3>分類機率隨到達時刻 y 改變</h3>
+<p>把時間切成 dy，每小段平均進來 λ dy 人，其中有 p(y) 的機會被保留。各人獨立標記時，保留總數服從 Poisson，平均為 ∫₀ᵗ λp(y) dy。</p>
+<b>無限櫃員。</b> 起初空系統，服務時間 C 的分布函數是 G。於 y 進來的人，t 時還在的機率是 1−G(t−y)。令 u=t−y，平均在場數為 λ∫₀ᵗ[1−G(u)]du。若 C∼Exp(μ)，得到 λ(1−e<sup>−μt</sup>)/μ。延遲通報則保留已經被看見的事件，改用延遲的 CDF G(t−y)。
+<b>折現理賠。</b> 每件平均金額 c，與時間獨立，於 y 折現乘 e<sup>−ry</sup>。累加每小段期望得 λc∫₀ᵗ e<sup>−ry</sup>dy = λc(1−e<sup>−rt</sup>)/r，r>0。
+<b>中途派送。</b> 長度 u 內平均來 λu 件，每件到區間末平均等 u/2。分別在 t、T 清空，總期望等待 λ[t²+(T−t)²]/2，微分得 λ(2t−T)，故在 T/2 派送最省等待。</section>
+<section id="nh"><small>L4　80–93　／　EXTENSIONS</small><h2>05　變動速率與隨機總量</h2><p>非齊次 Poisson 過程仍有獨立增量，但早上和中午同樣一小時，平均人數可能不同。把區間下的面積當作 Poisson 參數。</p>
+<div class="eq">N(b)−N(a) ∼ Pois(∫ₐᵇ λ(u)du)</div>
+<figure id="stand"></figure>
+<p>熱狗攤從 8 點到 11 點的梯形面積為 3×(5+20)/2=37.5，接著 2 小時共 40，最後 4 小時共 64。全日平均 141.5 人。模擬時可先以每小時 20 人產生候選到達，再以 λ(u)/20 獨立接受，這就是篩選法。</p>
+<h3>複合 Poisson 過程</h3>
+<p>每次來的是一戶，想算的卻是總人數 Y=Σᵢ₌₁ᴺ Xᵢ。各戶人數獨立同分布，且與戶數 N∼Pois(m) 獨立。固定 N=n 時，總和平均 nE[X]，變異數 n Var(X)。再讓戶數隨機。</p>
+<div class="eq">E[Y] = mE[X]<br>Var(Y) = E[Var(Y｜N)] + Var(E[Y｜N])<br>= m Var(X) + m(E[X])² = mE[X²]</div>
+<p>講義每週 2 戶，五週 m=10。每戶 1 至 4 人，機率依序為 (1,2,2,1)/6。E[X]=15/6，E[X²]=(1+8+18+16)/6=43/6。總人數平均 25，變異數 215/3。只乘單戶變異數會漏掉戶數波動。</p></section>
+<section id="chain"><small>L5　02–07、19–23　／　CTMC</small><h2>06　從狀態圖寫出 Q</h2><p>Poisson 過程只往上數。想追蹤銀行裡有幾人，顧客進來會加一，服務完會減一。若給定現在狀態就能決定未來的條件分布，不必再查完整歷史，便具有 Markov 性質。</p>
+<p>在齊次連續時間馬可夫鏈中，把「停多久」與「下一步去哪」拆開。狀態 i 往 j 的瞬時速率為 qᵢⱼ。離開總速率 νᵢ 是所有外出速率之和。當 νᵢ>0，停留時間是 Exp(νᵢ)，跳往 j 的機率是 qᵢⱼ/νᵢ。若 νᵢ=0，就留在吸收狀態。</p>
+<div class="eq">Qᵢᵢ = −νᵢ　　Qᵢⱼ = qᵢⱼ（i ≠ j）<br>P(h) = I + hQ + o(h)</div>
+<p>Q 稱為生成矩陣，每列加總 0。轉移機率矩陣 P(t) 的每列加總 1。小時間 h 內，跳往 j 的機率約 qᵢⱼh。速率可大於 1。</p>
+<h3>擦鞋店為什麼需要三個狀態？</h3>
+<p>店內最多一客，客人依序坐兩張椅子。只記「有客」就不知道下一步要換椅子還是離店。忙時新客直接離開，店內狀態不變。</p>
+<figure><svg viewBox="0 0 400 145" role="img" aria-label="空店以速率 λ 到第一椅，再以 μ1 到第二椅，以 μ2 回空店"><path d="M70 46H162M231 46H323M352 73Q200 181 48 73" stroke="#147e76" stroke-width="2" fill="none"/><path fill="#147e76" d="M165 46l-10 -5v10ZM326 46l-10 -5v10ZM45 71l6 11 6 -8Z"/><g text-anchor="middle" fill="#173548"><circle cx="40" cy="46" r="31" fill="#daeee9"/><text x="40" y="51">0 空店</text><circle cx="198" cy="46" r="31" fill="#daeee9"/><text x="198" y="51">1 椅一</text><circle cx="356" cy="46" r="31" fill="#daeee9"/><text x="356" y="51">2 椅二</text><text x="116" y="32">λ</text><text x="275" y="32">μ₁</text><text x="200" y="116">μ₂</text></g></svg><figcaption>依 0、1、2 排列，Q 三列依序為 (−λ, λ, 0)、(0, −μ₁, μ₁)、(μ₂, 0, −μ₂)。2 直接回到 0，所以不符合只跳相鄰狀態的生滅模型。</figcaption></figure></section>
+<section id="bd"><small>L5　05–18　／　BIRTH & DEATH</small><h2>07　生滅過程與首達時間</h2><p>狀態 n 只能到 n+1 或 n−1，速率為 λₙ、μₙ，且 μ₀=0。先問「現在有多少人能同時完成服務」，就能寫出死亡率。</p>
+<figure id="queue"></figure>
+<table><tr><th>模型</th><th>λₙ</th><th>μₙ</th></tr><tr><td>線性純出生</td><td>nλ</td><td>0</td></tr><tr><td>成長與移入</td><td>nλ+θ</td><td>nμ</td></tr><tr><td>M/M/1</td><td>λ</td><td>μ（n≥1）</td></tr><tr><td>M/M/s</td><td>λ</td><td>min(n,s)μ</td></tr></table>
+<p>M/M/s 前兩個 M 指 Poisson 到達與獨立指數服務，s 為櫃員數。若每個個體都能出生，線性純出生從 k 到 k+2 的平均時間為 1/(kλ)+1/[(k+1)λ]，k≥1。成長與移入的平均人口 m 滿足 m′=(λ−μ)m+θ，因為短時間內的平均淨增加率就是出生率減死亡率。</p>
+<h3>下一次跳動和第一次到達 n+1 差在哪？</h3>
+<p>令 aₙ 是從 n 首次到 n+1 的平均時間。先等一次跳動，若向下走，就要從 n−1 回 n，再重做原題。</p>
+<div class="eq">a₀ = 1/λ₀<br>aₙ = 1/(λₙ+μₙ) + μₙ(aₙ₋₁+aₙ)/(λₙ+μₙ)<br>整理得　aₙ = (1+μₙaₙ₋₁)/λₙ</div>
+<p>例題取 M/M/1，λ=2、μ=3。a₀=0.5，a₁=(1+3×0.5)/2=1.25，從空系統首次到兩人平均需 1.75。若只算 1/(2+3)，得到的是從狀態 1 等到下一個事件的時間。</p></section>
+<section id="trans"><small>L5　19–30　／　KOLMOGOROV</small><h2>08　前向、後向與暫態機率</h2><p>Pᵢⱼ(t) 表示從 i 出發，經過 t 時位於 j 的機率，途中可以跳很多次。把路徑在時間 s 切開，對中間狀態 k 加總，即 Chapman–Kolmogorov 方程。</p>
+<div class="eq">Pᵢⱼ(s+t) = Σₖ Pᵢₖ(s)Pₖⱼ(t)　　P(0)=I</div>
+<p>把很短的 h 放在最前面，P(t+h)≈(I+hQ)P(t)。兩側減 P(t) 再除 h，取極限便得到後向方程。放在最後面則得到前向方程。</p>
+<div class="eq">後向　P′(t)=QP(t)　看起點 i 往哪跳<br>前向　P′(t)=P(t)Q　看終點 j 從哪來</div>
+<p>純出生時，後向式為 λᵢ[Pᵢ₊₁,ⱼ−Pᵢⱼ]，前向式為 λⱼ₋₁Pᵢ,ⱼ₋₁−λⱼPᵢⱼ（j=0 無流入項）。下標改在哪一邊，就是兩式差別。</p>
+<h3>機器現在正常，t 小時後正常的機率？</h3>
+<p>0 正常、1 故障。故障率 λ，修復率 μ。令 p=P₀₀(t)。從故障回來的機率流為 μ(1−p)，正常轉故障的流為 λp。</p>
+<div class="eq">p′ = μ−(λ+μ)p，p(0)=1<br>p(t) = μ/(λ+μ) + λe<sup>−(λ+μ)t</sup>/(λ+μ)</div>
+<p>令 p 減去常數解 μ/(λ+μ)，剩下的函數導數等於自身乘 −(λ+μ)，所以呈指數衰減。下圖比較「目前正常」與「從未故障」。</p>
+<figure id="machine"></figure></section>
+<section id="steady"><small>L5　31–40　／　BALANCE</small><h2>09　長期機率與維修模型</h2><p>有限不可約鏈可用平衡方程求長期時間占比。一般可數狀態還要檢查非爆炸、不可約與正常返等條件。設 π 為列向量，長期機率不再隨時間改變，代入前向方程。</p>
+<div class="eq">πQ = 0　　Σᵢ πᵢ = 1　　πᵢ ≥ 0</div>
+<h3>生滅鏈從相鄰兩邊配平</h3>
+<p>切開 n 與 n+1，跨界只有這一條邊。長期向右與向左的流量要相等，πₙλₙ=πₙ₊₁μₙ₊₁。先設權重 w₀=1，依序算 wₙ₊₁=wₙλₙ/μₙ₊₁，再除以全部權重之和。</p>
+<p>M/M/1 令 ρ=λ/μ，權重 1,ρ,ρ²,…，當 ρ&lt;1 時 πₙ=(1−ρ)ρⁿ。λ=2、μ=3 時空系統占 1/3，至少兩人占 (2/3)²。M/M/s 在 n≥s 後比值為 λ/(sμ)，無限等候空間下要 λ&lt;sμ 才能正規化。</p>
+<h3>一個維修員、M 台機器</h3>
+<p>n 表示壞掉台數，只有 M−n 台會再壞，因此 λₙ=(M−n)λ。只有一個維修員，n>0 時 μₙ=μ。取 M=2、λ=1、μ=2，權重為 1、1、1/2，機率為 0.4、0.4、0.2。指定一台正常的機率為 Σπₙ(M−n)/M = 0.4+0.4/2 = 0.6。</p>
+<h3>回到擦鞋店</h3>
+<p>三個狀態循環，穩態流量 λπ₀=μ₁π₁=μ₂π₂。故 π 與 (1/λ,1/μ₁,1/μ₂) 成正比。每圈各造訪一次，停留最久的狀態占最多時間。這也解釋了為何只數跳轉次數，不能直接代表時間占比。</p></section>
+<section id="q5"><small>QUIZ 05　／　依解答重建題意</small><h2>Quiz 5　指數競賽</h2><button onclick="toggleAll(this)">展開本卷詳解</button>
+<div class="q" id="p51"><h3>5-1　維修已經過了 12 小時</h3><small>EX 5.1　先備　<a href="#exp">平均與速率互為倒數、無記憶性</a></small><p>維修時間 T 服從指數分配，平均半小時。(a) 超過半小時的機率？(b) 已修超過 12 小時，總時間至少 12.5 小時的機率？</p><details><summary>查看逐步詳解</summary>
+<p>(a) 以小時為單位，1/λ=0.5，故 λ=2。問超過要用尾機率。</p>
+<div class="eq">P(T>0.5) = e<sup>−2×0.5</sup> = e⁻¹ ≈ 0.3679</div>
+<p>(b) 在已知 T>12 的樣本裡，分子是 T≥12.5。連續分配在單點的機率為零。</p>
+<div class="eq">P(T≥12.5｜T>12) = e⁻²⁵/e⁻²⁴ = e⁻¹ ≈ 0.3679</div>
+<p>檢查單位也可以改成分鐘，速率 1/30 乘 30 分鐘，指數仍為 −1。</p>
+</details></div>
+<div class="q" id="p52"><h3>5-2　第三站的客人還在嗎？</h3><small>EX 5.26　先備　<a href="#race">指數競賽、條件機率連乘</a></small><p>你依序接受第 1、2 站服務，開始時第 3 站正服務一人。各站服務時間獨立，皆為速率 μᵢ 的指數分配。求原本那位客人在你 (a) 完成第 1 站、(b) 完成第 2 站時仍未完成的機率。</p><details><summary>查看逐步詳解</summary>
+<p>令 S₁、S₂ 為你的服務時間，R₃ 是第三站原客人的剩餘時間。無記憶性使 R₃∼Exp(μ₃)。</p>
+<p>(a) 你先完成第 1 站，第三站仍忙，等價於 S₁&lt;R₃。</p>
+<div class="eq">P(S₁&lt;R₃) = μ₁/(μ₁+μ₃)</div>
+<p>(b) 先滿足 (a)，此時 R₃−S₁ 在這條件下仍服從 Exp(μ₃)。第二輪你也要贏。用第一輪機率乘第二輪的條件機率。</p>
+<div class="eq">P(S₁+S₂&lt;R₃) = [μ₁/(μ₁+μ₃)] × [μ₂/(μ₂+μ₃)]</div>
+<p>若三站同速率，兩問分別為 1/2、1/4。若題目已給定第一輪成功，才只剩第二個因子。</p>
+</details></div>
+<div class="q" id="p53"><h3>5-3　兩隻寵物的壽命差</h3><small>EX 5.30　先備　<a href="#race">先後次序、全期望</a></small><p>狗和貓的壽命 D、C 相互獨立，分別服從 Exp(λd)、Exp(λc)。第一隻離世後，另一隻平均還能活多久？</p><details><summary>查看逐步詳解</summary>
+<p>令 R=|D−C|，簡記 a=λd、b=λc。先辨認留下的是誰，再放入平均剩餘壽命。</p>
+<p>狗先離世的機率 a/(a+b)，留下貓，平均再活 1/b。貓先離世的機率 b/(a+b)，留下狗，平均再活 1/a。</p>
+<div class="eq">E[R] = [a/(a+b)]/b + [b/(a+b)]/a<br>= (a²+b²)/[ab(a+b)]</div>
+<p>驗算時用 R=D+C−2min(D,C)，期望為 1/a+1/b−2/(a+b)，化簡相同。</p>
+</details></div>
+<div class="q" id="p54"><h3>5-4　三個櫃員都在忙</h3><small>EX 5.25　先備　<a href="#race">最小值、依服務者加權</a></small><p>三位櫃員的服務時間各自獨立，服從 Exp(μᵢ)。你是隊首，誰先空出就由誰服務你。從現在到你辦完離開，平均多久？</p><details><summary>查看逐步詳解</summary>
+<p>令 M=μ₁+μ₂+μ₃。三個剩餘時間都是指數分配，等任一人空出的時間 W 是最小值，E[W]=1/M。</p>
+<p>接著算自己的服務 S。你被第 i 人服務的機率是 μᵢ/M，該櫃員替你服務的平均是 1/μᵢ。</p>
+<div class="eq">E[S] = Σᵢ₌₁³ (μᵢ/M)(1/μᵢ) = 3/M<br>E[W+S] = 4/(μ₁+μ₂+μ₃)</div>
+<p>同速率 μ 時，結果為 1/(3μ)+1/μ。只有排隊期間享有三個櫃員同時工作的效果。</p>
+</details></div></section>
+<section id="q6"><small>QUIZ 06　／　依原題翻譯</small><h2>Quiz 6　到達與中斷</h2><button onclick="toggleAll(this)">展開本卷詳解</button>
+<div class="q" id="p61"><h3>6-1　新客一來就中斷</h3><small>先備　<a href="#count">到達間隔與兩輪競賽</a></small><p>顧客依速率 λ 的 Poisson 過程到達。每逢新客抵達，原客立刻離開。新客依序接受兩站獨立的指數服務，速率 μ₁、μ₂。所有進入的顧客中，完成第二站的比例為何？</p><details><summary>查看逐步詳解</summary>
+<p>令 X 為下一位到達前的時間，X∼Exp(λ)。服務時間 S₁、S₂ 與到達獨立。要完整做完，必須 X>S₁+S₂。</p>
+<p>第一站在新客前完成的機率為 μ₁/(μ₁+λ)。已經撐過第一站後，距新客到來的剩餘時間仍是 Exp(λ)，第二站要再次搶先。</p>
+<div class="eq">P(X>S₁+S₂) = [μ₁/(μ₁+λ)] × [μ₂/(μ₂+λ)]</div>
+<p>每個到達間隔都重新開始，所以成功機率就是長期完成比例。λ 趨近 0 時結果趨近 1。對照 5-2，把第三站換成新客即可。</p>
+</details></div>
+<div class="q" id="p62"><h3>6-2　等車流空檔過馬路</h3><small>先備　<a href="#count">零次事件、第一次到達分析、分部積分</a></small><p>車流服從速率 λ 的 Poisson 過程。行人能預見接下來 T 時間是否有車，一看到足夠空檔就出發。求 (a) 不必等的機率、(b) 出發前的期望等待時間。</p><details><summary>查看逐步詳解</summary>
+<p>(a) 設 X 是下一輛車經過前的時間。若 X≥T，現在就能走，等待 W=0。</p>
+<div class="eq">P(W=0) = P(N(T)=0) = e<sup>−λT</sup></div>
+<p>(b) 令 w=E[W]。若 X=x&lt;T，先等 x，車過去後獨立重新開始，條件期望為 x+w。若 x≥T，條件期望為 0。</p>
+<div class="eq">w = ∫₀ᵀ (x+w)λe<sup>−λx</sup> dx<br>= ∫₀ᵀ xλe<sup>−λx</sup> dx + w(1−e<sup>−λT</sup>)</div>
+<p>第一項做分部積分，取 u=x、dv=λe<sup>−λx</sup>dx，得到 −T e<sup>−λT</sup>+(1−e<sup>−λT</sup>)/λ。把含 w 的項移到左側。</p>
+<div class="eq">w e<sup>−λT</sup> = (1−e<sup>−λT</sup>)/λ − T e<sup>−λT</sup><br>w = (e<sup>λT</sup>−1−λT)/λ</div>
+<p>例如每分鐘 2 輛、T=0.5 分鐘，立即出發機率約 36.8%，平均等 0.359 分鐘，約 21.5 秒。過馬路本身的時間不算在 W 內。</p>
+</details></div>
+<div class="q" id="p63"><h3>6-3　機器壞掉後才會被換掉</h3><small>先備　<a href="#exp">剩餘等待、期望可加性</a></small><p>機器壽命服從 Exp(μ)。維修人員獨立地依速率 λ 的 Poisson 過程巡檢，發現故障立即換新。求相鄰兩次更換之間的平均時間。</p><details><summary>查看逐步詳解</summary>
+<p>從剛換新開始，先等機器故障，平均 1/μ。故障前的巡檢不會更換機器。</p>
+<p>故障發生後才開始等下一次巡檢。巡檢與壽命獨立，從故障時刻看，接下來 t 時間沒人來的機率仍是 e<sup>−λt</sup>，故平均再等 1/λ。</p>
+<div class="eq">E[更換間隔] = 1/μ + 1/λ</div>
+<p>巡檢愈頻繁，間隔愈接近機器壽命。取 min 只會得到首次巡檢或故障發生的時間。</p>
+</details></div>
+<div class="q" id="p64"><h3>6-4　共同衝擊為何取最大值？</h3><small>先備　<a href="#count">聯合事件、獨立來源與零次到達</a></small><p>三種衝擊為獨立 Poisson 過程，速率 λ₁、λ₂、λ₃。前兩種各破壞對應元件，第三種同時破壞兩者。令 X₁、X₂ 為元件壽命，證明聯合存活機率為 exp[−λ₁s−λ₂t−λ₃max(s,t)]，s,t≥0。</p><details><summary>查看逐步詳解</summary>
+<p>令 Tᵢ 為第 i 類衝擊首次到達時間。因此 X₁=min(T₁,T₃)，X₂=min(T₂,T₃)。要讓兩者分別活過 s、t，需要同時滿足</p>
+<div class="eq">T₁>s，T₂>t，T₃>s 且 T₃>t</div>
+<p>最後兩個限制來自同一個時鐘。若 s=2、t=5，共同衝擊必須在前 5 單位都沒發生。前 2 單位已包含在內。</p>
+<figure id="shock"></figure>
+<p>三個 Tᵢ 獨立，故各自的尾機率可以相乘。</p>
+<div class="eq">P(X₁>s,X₂>t) = e<sup>−λ₁s</sup> e<sup>−λ₂t</sup> e<sup>−λ₃max(s,t)</sup></div>
+<p>若 λ₃>0，兩個壽命共享 T₃，直接乘 X₁ 和 X₂ 的邊際存活機率會重複計算共同區間。</p>
+</details></div></section>
+<section id="q7"><small>QUIZ 07　／　依解答重建題意</small><h2>Quiz 7　分流與阻塞</h2><p>原檔名為 Quiz 7，首頁印有 Solution 5 與 2026/11/18。本頁依檔名歸類，保留習題號供核對。</p>
+<button onclick="toggleAll(this)">展開本卷詳解</button>
+<div class="q" id="p71"><h3>7-1　銀行裡有幾段服務？</h3><small>EX 5.2　先備　<a href="#exp">無記憶性與依序加總</a></small><p>單一櫃員正在服務一人，你前面另有四人在等。依序服務，每人的服務時間獨立且服從 Exp(μ)。你進銀行後到辦完離開，期望多久？</p><details><summary>查看逐步詳解</summary>
+<p>正在辦的人只算剩餘部分，平均仍為 1/μ。前面排隊四人各需 1/μ，最後還有自己的 1/μ。</p>
+<div class="eq">E[排隊] = (1+4)/μ = 5/μ<br>E[逗留] = 5/μ + 1/μ = 6/μ</div>
+<p>若問完整分布，六段獨立同速率，所以總時間為 Erlang(6,μ)。</p>
+</details></div>
+<div class="q" id="p72"><h3>7-2　合流後第一個事件來自誰？</h3><small>EX 5.41　先備　<a href="#race">首達時間與條件積分</a></small><p>兩個獨立 Poisson 過程速率為 λ₁、λ₂，求合併後首次到達來自第一個過程的機率。</p><details><summary>查看逐步詳解</summary>
+<p>令 X、Y 是各自的首次到達時間。由 P(X>x)=P(N₁(x)=0)，得 X∼Exp(λ₁)，同理 Y∼Exp(λ₂)。</p>
+<p>固定 X=x，第二路要到 x 還沒到，條件機率因獨立而為 e<sup>−λ₂x</sup>。乘 X 的密度再積分。</p>
+<div class="eq">P(X&lt;Y) = ∫₀^∞ e<sup>−λ₂x</sup> λ₁e<sup>−λ₁x</sup>dx<br>= λ₁∫₀^∞ e<sup>−(λ₁+λ₂)x</sup>dx = λ₁/(λ₁+λ₂)</div>
+<p>兩路同速率時各半。連續且獨立，所以同時到達的機率為零。</p>
+</details></div>
+<div class="q" id="p73"><h3>7-3　四類車流與條件機率</h3><small>EX 5.59　先備　<a href="#split">獨立分流、補事件、給定總數</a></small><p>總車流為速率 λ 的 Poisson 過程。各車獨立分為四類，機率 p₁ 至 p₄，總和為 1。於時間 t 內，(a) 前三類各至少一輛且第四類零輛的機率？(b) 已知前兩類共六輛，第一類恰四輛的機率？</p><details><summary>查看逐步詳解</summary>
+<p>(a) 分流後 Nᵢ 相互獨立，平均 mᵢ=λpᵢt。各類零輛的機率為 e<sup>−mᵢ</sup>。前三類要取補事件，第四類保留零輛。</p>
+<div class="eq">P = (1−e<sup>−m₁</sup>)(1−e<sup>−m₂</sup>)(1−e<sup>−m₃</sup>)e<sup>−m₄</sup></div>
+<p>(b) 已知共六輛，第一類四輛就表示第二類兩輛。分子為兩個 Poisson 機率相乘，分母用合流。</p>
+<div class="eq">P = P(N₁=4)P(N₂=2) / P(N₁+N₂=6)<br>= [6!/(4!2!)] m₁⁴m₂²/(m₁+m₂)⁶<br>= 15[p₁/(p₁+p₂)]⁴[p₂/(p₁+p₂)]²</div>
+<p>指數項和 (λt)⁶ 都約掉了。也可直接用 Bin(6,p₁/(p₁+p₂))，因為給定的六輛只來自前兩類。</p>
+</details></div>
+<div class="q" id="p74"><h3>7-4　串聯兩站，何時才能進第二站？</h3><small>EX 5.21　先備　<a href="#race">分階段、全期望、重疊時間</a></small><p>到達時前一人在第一站，第二站空著。你與他都須先後經過兩站。各站服務時間獨立且為 Exp(μ₁)、Exp(μ₂)。第一站完成時若第二站仍忙，須留在第一站等。求你到離開為止的平均時間。</p><details><summary>查看逐步詳解</summary>
+<p>令 a=μ₁、b=μ₂。第一段等前一人完成第一站，平均 1/a。第二段你做第一站 X，他做第二站 Y，從同時開工到第一個人完成，平均 1/(a+b)。</p>
+<p>第三段分兩種情況。你先完成，機率 a/(a+b)，還要等他剩下的第二站，再做自己的第二站，平均 2/b。他先完成，機率 b/(a+b)，你還要做完第一站再做第二站，平均 1/a+1/b。</p>
+<div class="eq">E[T] = 1/a + 1/(a+b) + [a/(a+b)](2/b) + [b/(a+b)](1/a+1/b)<br>= 2/a + 2/b − 1/(a+b)</div>
+<b>用時間線驗算。</b> 你能進第二站的條件是 X、Y 都結束。從兩人同時開工算起，這段長度為 max(X,Y)。最後再加自己的第二站。
+<div class="eq">E[T] = 1/a + [1/a + 1/b − 1/(a+b)] + 1/b</div>
+<p>若兩站平均各 1 分鐘，總時間為 3.5 分鐘。直接相加得到 4 分鐘會重算平均半分鐘的平行工作。</p>
+</details></div></section>
+<section id="test"><small>CHECKPOINT　／　補充練習</small><h2>自測與答案</h2><button onclick="window.print()">列印全份含解答</button>
+<details><summary>每小時來 4 人，等 15 分鐘還沒人。再等 15 分鐘仍無人的機率？</summary>無記憶性，e⁻¹ ≈ 0.3679。若從一開始就問半小時無人，才是 e⁻²。</details>
+<details><summary>已知一小時內來 8 人，前 15 分鐘恰有 2 人？</summary>齊次 Poisson 下為 Bin(8,1/4)，機率 C(8,2)(1/4)²(3/4)⁶ ≈ 0.3115。</details>
+<details><summary>M/M/2 有三人，λ=3、每人服務率 2。下次跳動要等多久？往哪邊跳？</summary>兩人服務，一人排隊。總速率 3+4=7，平均等 1/7。往 4 的機率 3/7，往 2 的機率 4/7。</details>
+<details><summary>兩狀態機器，故障率 1、修復率 4。穩態正常比例與平均正常時長？</summary>π₀×1=π₁×4，兩者和為 1，故 π₀=0.8。每次正常時長平均為 1/1=1 個時間單位。</details></section>
+<footer>依 L4 The Exponential Distribution and the Poisson Process（2026/11/24）、L5 Continuous-Time Markov Chains（2026/11/29）與 Quiz 5、6、7 解答整理。頁碼為講義頁碼。中文題意為摘要，互動參數與自測為補充示例。<br><a href="#top">回到頁首 ↑</a></footer></article></main>
+<script>
+function toggleAll(b){let ds=[...b.parentElement.querySelectorAll("details")],v=ds.some(d=>!d.open);ds.forEach(d=>d.open=v);b.textContent=v?"收合本卷詳解":"展開本卷詳解"}
+let saved;
+onbeforeprint=()=>{saved=[...document.querySelectorAll('details:not([open])')];saved.forEach(d=>d.open=true)}
+onafterprint=()=>saved?.forEach(d=>d.open=false)
+const green='#087c72',gold='#ca6425',ink='#18374c',fix=x=>x.toFixed(3),
+line=(x,y,u,v,c=ink)=>'<path stroke="'+c+'" stroke-width="2" d="M'+x+' '+y+'L'+u+' '+v+'"/>',
+txt=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="14" fill="'+c+'">'+t+'</text>',
+rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',
+curve=(f,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+Array.from({length:161},(_,i)=>(40+2*i)+','+(154-130*f(i/40))).join(' ')+'"/>',
+axes=line(40,24,40,154)+line(40,154,360,154)+txt(20,30,1)+txt(20,157,0)+[0,1,2,3,4].map(i=>txt(40+i*80,175,i+'h')).join('');
+function lab(id,name,params,draw){
+ let box=document.getElementById(id);
+ box.innerHTML='<b>'+name+'</b><svg viewBox="0 0 400 190" role="img" aria-label="'+name+'"></svg>'+params.map(([n,min,max,step,value])=>'<label>'+n+'<input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><output></output></label>').join('')+'<figcaption aria-live="polite"></figcaption>';
+ box.oninput=()=>{let [pic,cap]=draw(...Array.from(box.querySelectorAll('input'),el=>{el.nextElementSibling.value=el.value;return +el.value}));box.querySelector('svg').innerHTML=pic;box.lastElementChild.innerHTML=cap};box.oninput()
+}
+lab('surv','等待超過 t 的機率',[['每小時 λ',.25,5,.25,2],['時數 t',0,4,.1,.5]],(a,t)=>{
+ let f=x=>Math.exp(-a*x),x=40+80*t,y=154-130*f(t);
+ return [axes+curve(f,green)+line(x,y,x,154,gold)+line(40,y,x,y,gold)+txt(280,20,'S(t) = '+fix(f(t)),gold),'平均等 '+fix(1/a)+' 小時。橘線讀出超過 '+t+' 小時的機率。提高 λ，曲線會更快下降。']
+})
+lab('pois','次數分布　橘色為至少 k 次',[['每小時 λ',1,8,1,6],['時數 t',.1,1,.1,.5],['門檻 k',1,10,1,2]],(a,t,k)=>{
+ let m=a*t,p=Math.exp(-m),sum=0,g=line(15,155,385,155),pk;
+ for(let i=0;i<16;i++){if(i<k)sum+=p;if(i==k)pk=p;g+=rect(18+23*i,155-140*p,17,140*p,i<k?green:gold)+txt(26+23*i,175,i);p*=m/(i+1)}
+ return [g+txt(202,18,'P(N ≥ '+k+') = '+fix(1-sum),gold),'平均 '+fix(m)+' 次，恰好 '+k+' 次的機率 '+fix(pk)+'。柱高為機率，滿高為 1。圖只畫到 15 次，右尾計算包含所有次數。']
+})
+lab('stand','熱狗攤　累計到達量',[['觀察到幾點',8,17,.5,13]],h=>{
+ let g='',m=0,r=x=>x<=11?5+5*(x-8):x<=13?20:20-2*(x-13);
+ for(let j=0;j<18;j++){let u=8+j/2;if(u<h)m+=(r(u)+r(u+.5))/4;g+='<path fill="'+(u<h?'#96d7c9':'#e7ecee')+'" d="M40 155L'+(40+20*j)+' 155V'+(155-6*r(u))+'L'+(60+20*j)+' '+(155-6*r(u+.5))+'V155Z"/>'}
+ return [g+line(40,155,400,155)+[8,11,13,17].map(x=>txt(37+(x-8)*39,176,x+'時')+txt(37+(x-8)*39,145-6*r(x),r(x))).join(''),'綠色面積為平均到達 '+m+' 人。折線高度的單位是人／小時。']
+})
+lab('queue','M/M/s　下一個事件',[['系統人數 n',0,8,1,4],['櫃員 s',1,5,1,2]],(n,s)=>{
+ let d=2*Math.min(n,s);
+ return [txt(200,25,'λ = 3　每位 μ = 2')+txt(200,103,'n = '+n)+txt(50,103,n?n-1:'—')+txt(350,103,n+1)+txt(117,73,'離開 '+d,green)+txt(277,73,'到達 3',gold)+txt(278,105,'━━━━▶',gold)+(n?txt(117,105,'◀━━━━',green):'')+txt(200,162,'服務中 '+Math.min(n,s)+' 人　排隊 '+Math.max(0,n-s)+' 人'),'平均停留在狀態 '+n+' 的時間為 '+fix(1/(3+d))+'。下次為離開的機率 '+fix(d/(3+d))+'。超過櫃員數後，再加一人也不會提高離開率。']
+})
+lab('machine','正常機率與未故障機率',[['故障率 λ',.25,4,.25,1],['修復率 μ',.25,4,.25,2]],(a,b)=>{
+ let p=b/(a+b);
+ return [axes+curve(x=>p+(1-p)*Math.exp(-(a+b)*x),green)+curve(x=>Math.exp(-a*x),gold),'<b style="color:#087c72">綠線</b>允許修好，長期趨近 '+fix(p)+'。<b style="color:#ae5119">橘線</b>為從未故障的機率 e<sup>−λt</sup>，只受故障率影響。']
+})
+lab('shock','各來源必須沒有衝擊的區間',[['時間 s',1,8,1,2],['時間 t',1,8,1,5]],(s,t)=>[[s,t,Math.max(s,t)].map((v,i)=>txt(40,36+53*i,['第一類','第二類','共同'][i])+rect(80,20+i*53,v*35,22,i==2?gold:green)+txt(94+v*35,36+53*i,v)).join('')+line(80,10,80,159)+txt(80,179,0),'共同衝擊要避開兩段的聯集，長度為 '+Math.max(s,t)+'。'])
+</script></html>
