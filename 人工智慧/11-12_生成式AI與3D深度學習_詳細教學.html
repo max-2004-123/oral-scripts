@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="清大工工 AI 課程詳細互動教學：AI for Content Creation（VAE、GAN、DCGAN、WGAN 必考第8頁、cGAN、CycleGAN、Diffusion、DALL·E 2、Deepfake、對抗攻擊）與 AI for 3D Content（STN、3D 表示法、PointNet、PointNet++）。">
-<title>生成式 AI 與 3D 深度學習｜詳細互動教學（含 WGAN(8) 必考專區）</title>
+<meta name="description" content="清大工工 AI 課程詳細互動教學：AI for Content Creation（VAE、GAN、DCGAN、WGAN 必考第8頁、cGAN、CycleGAN、Diffusion、DALL·E 2、Deepfake、對抗攻擊）、AI for 3D Content（STN、3D 表示法、PointNet、PointNet++）與 Information Retrieval（Inverted Index、TF-IDF、BM25、Precision/Recall、AUC、NDCG、MRR、RAG）。">
+<title>生成式 AI、3D 深度學習與資訊檢索（RAG）｜詳細互動教學</title>
 <style>
 :root{
   --ink:#1b2a38;
@@ -260,7 +260,7 @@ details[open] summary{margin-bottom:10px}
 <a class="skip" href="#main">跳到教材內容</a>
 
 <aside aria-label="課程導覽">
-  <div class="brand">NTHU IEEM · AI COURSE<strong>生成式 AI 與 3D 深度學習</strong></div>
+  <div class="brand">NTHU IEEM · AI COURSE<strong>生成式 AI、3D 與資訊檢索</strong></div>
   <a class="exam-jump" href="#wgan8">🔥 直達必考：WGAN (8) 專區</a>
   <nav aria-label="章節目錄">
     <div class="part-label">總覽</div>
@@ -280,24 +280,28 @@ details[open] summary{margin-bottom:10px}
     <a href="#rep3d"><span class="navnum">10</span>3D 資料表示與自駕車挑戰</a>
     <a href="#pointnet"><span class="navnum">11</span>PointNet：無序點雲架構</a>
     <a href="#pointnet2"><span class="navnum">12</span>PointNet++：階層與 FPS</a>
+    <div class="part-label">Part III · Information Retrieval</div>
+    <a href="#ir-basics"><span class="navnum">13</span>IR 基礎、倒排索引與 TF-IDF / BM25</a>
+    <a href="#ir-eval"><span class="navnum">14</span>IR 評估：PR、AUC、NDCG、MRR</a>
+    <a href="#rag"><span class="navnum">15</span>RAG：檢索增強生成架構</a>
     <div class="part-label">考前衝刺</div>
-    <a href="#review"><span class="navnum">13</span>總整理速查表與模擬測驗</a>
+    <a href="#review"><span class="navnum">16</span>總整理速查表與模擬測驗</a>
   </nav>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   <div id="reading" class="small">閱讀進度 0%</div>
-  <p class="side-note">教材：林裕訓老師（NTHU IEEM）<br>AI for Content Creation（73 頁）<br>AI for 3D Content（44 頁）<br>單一檔案可離線閱讀與互動</p>
+  <p class="side-note">教材：林裕訓老師（NTHU IEEM）<br>Content Creation（73 頁）<br>3D Content（44 頁）<br>Information Retrieval（29 頁）<br>單一檔案可離線閱讀與互動</p>
 </aside>
 
 <main id="main">
 <header class="hero">
-  <div class="eyebrow">AI LEARNING GUIDE · CONTENT CREATION &amp; 3D DEEP LEARNING</div>
-  <h1>從 <span>生成式 AI</span> 到 <span>3D 點雲</span>：<br>完整原理、公式與考點詳解</h1>
-  <p class="lead">依清大工工林裕訓老師《AI for Content Creation》與《AI for 3D Content》兩份講義逐頁整理，補齊推導細節、架構圖解、5 組互動實驗與模擬試題，並針對 <strong>WGAN (8) 必考頁</strong> 提供深度拆解。</p>
+  <div class="eyebrow">AI LEARNING GUIDE · CONTENT CREATION · 3D DEEP LEARNING · INFORMATION RETRIEVAL</div>
+  <h1><span>生成式 AI</span>、<span>3D 點雲</span>與<span>資訊檢索 RAG</span>：<br>完整原理、公式與考點詳解</h1>
+  <p class="lead">依清大工工林裕訓老師《AI for Content Creation》、《AI for 3D Content》與《Information Retrieval》三份講義逐頁整理，補齊推導細節、架構圖解、6 組互動實驗與 11 題模擬試題，並針對 <strong>WGAN (8) 必考頁</strong> 提供深度拆解。</p>
   <div class="pills">
     <span class="pill-hot">🔥 WGAN (8) 必考重點專區</span>
-    <span>兩份講義共 117 頁完整涵蓋</span>
-    <span>5 組離線互動實驗</span>
-    <span>8 題互動模擬測驗</span>
+    <span>三份講義共 146 頁完整涵蓋</span>
+    <span>6 組離線互動實驗</span>
+    <span>11 題互動模擬測驗</span>
   </div>
   <div class="toolbar">
     <a class="cta" href="#map">開始學習 ↓</a>
@@ -309,29 +313,40 @@ details[open] summary{margin-bottom:10px}
 <!-- ==================== 00 學習地圖 ==================== -->
 <section id="map">
   <div class="page">00 / LEARNING MAP</div>
-  <h2>先看整張地圖：這兩份講義各自在解決什麼問題？</h2>
-  <p>兩份投影片看似跨了不同領域，其實背後都有一條非常清楚的主線：</p>
-  <div class="grid-2">
+  <h2>先看整張地圖：這三份講義各自在解決什麼問題？</h2>
+  <p>三份投影片串起現代 AI 最核心的三大能力——<strong>生成內容</strong>、<strong>理解 3D 空間</strong>、以及<strong>檢索外部知識以減少幻覺</strong>：</p>
+  <div class="grid-3">
     <div class="box">
       <span class="badge tip">Part I · 73 頁</span>
-      <h4>AI for Content Creation（內容生成與安全）</h4>
-      <p>核心問題：<strong>如何讓神經網路「學會資料分布」並生成逼真內容，同時防範假造與惡意攻擊？</strong></p>
+      <h4>AI for Content Creation</h4>
+      <p>核心問題：<strong>如何讓模型學會資料分布並生成逼真內容，同時防範假造與對抗攻擊？</strong></p>
       <ul>
-        <li><strong>潛空間編碼</strong>：AE → VAE（點 vs 常態分布）</li>
-        <li><strong>對抗生成</strong>：GAN → DCGAN → <strong>WGAN / WGAN-GP</strong> → cGAN / Pix2Pix → CycleGAN → BigGAN</li>
-        <li><strong>擴散與多模態</strong>：DDPM（U-Net 去噪）→ CLIP + DALL·E 2</li>
-        <li><strong>風險與資安</strong>：Deepfake / FakeCatcher（PPG 生理訊號）、對抗攻擊與防禦</li>
+        <li>AE → VAE、IS vs FID</li>
+        <li>GAN → DCGAN → <strong>WGAN / WGAN-GP</strong> → cGAN / CycleGAN</li>
+        <li>Diffusion (DDPM) → CLIP + DALL·E 2</li>
+        <li>Deepfake (PPG) 與對抗攻擊防禦</li>
       </ul>
     </div>
     <div class="box teal">
       <span class="badge lab-b">Part II · 44 頁</span>
-      <h4>AI for 3D Content（空間變換與 3D 點雲）</h4>
-      <p>核心問題：<strong>3D 資料不像 2D 影像有規律網格，神經網路該如何「對齊空間」並直接理解無序點雲？</strong></p>
+      <h4>AI for 3D Content</h4>
+      <p>核心問題：<strong>3D 點雲沒有規律網格，網路該如何對齊空間並處理無序點集？</strong></p>
       <ul>
-        <li><strong>空間對齊</strong>：Affine Transformation 與 Spatial Transformer Networks（STN）</li>
-        <li><strong>3D 表示法</strong>：Point Cloud、Voxel、Mesh、Depth Map 與自駕車 LiDAR 挑戰</li>
-        <li><strong>點雲網路</strong>：PointNet（對稱函數 Max-Pooling + T-Net + 關鍵點）</li>
-        <li><strong>階層局部特徵</strong>：PointNet++（FPS 最遠點採樣、Set Abstraction、MSG vs MRG）</li>
+        <li>Affine 變換與 Spatial Transformer (STN)</li>
+        <li>Point Cloud、Voxel、Mesh、Depth Map</li>
+        <li>PointNet（Max-Pooling + T-Net + Critical Points）</li>
+        <li>PointNet++（FPS、Set Abstraction、MSG vs MRG）</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <span class="badge warn-b">Part III · 29 頁</span>
+      <h4>Information Retrieval &amp; RAG</h4>
+      <p>核心問題：<strong>如何從龐大文件庫精準檢索相關文件，並結合 LLM 降低幻覺？</strong></p>
+      <ul>
+        <li>BoW、Stop words、Inverted Index</li>
+        <li>TF-IDF、Cosine 相似度、<strong>BM25</strong></li>
+        <li>評估指標：Precision/Recall、AUC、<strong>NDCG</strong>、<strong>MRR</strong></li>
+        <li><strong>RAG</strong>（Parametric vs Non-parametric、RAG-Sequence vs RAG-Token）</li>
       </ul>
     </div>
   </div>
@@ -987,9 +1002,194 @@ details[open] summary{margin-bottom:10px}
   </ul>
 </section>
 
-<!-- ==================== 13 總整理與模擬測驗 ==================== -->
+<!-- ==================== 13 IR Basics, Inverted Index, TF-IDF & BM25 ==================== -->
+<section id="ir-basics">
+  <div class="page">13 / INFORMATION RETRIEVAL BASICS · Part III pp. 1–18</div>
+  <h2>資訊檢索（IR）基礎：倒排索引、TF-IDF 與 BM25</h2>
+  <p>參考教材：Dan Jurafsky &amp; James H. Martin，《<em>Speech and Language Processing</em>》（3rd ed. draft）。</p>
+  <p>資訊檢索的核心流程（p. 4）：先把龐大的文件庫做前處理並建立 <strong>Document Index（文件索引）</strong>；當使用者輸入 <strong>Query</strong> 時，轉成 <strong>Query Vector</strong>，透過搜尋引擎最大化文件相關度分數，回傳排序後的 <strong>Ranked Documents</strong>。</p>
+
+  <div class="flow">
+    <span>Document Collection</span><b>→</b>
+    <span>Processing &amp; Indexing</span><b>→</b>
+    <span class="accent">Document Index</span><b>↘</b>
+    <span class="hot">Search<br><small>Maximize Relevance Score</small></span><b>→</b>
+    <span>Ranked Documents</span>
+  </div>
+
+  <h3>文件表示、Stop Words 與 Inverted Index（pp. 5–7）</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Bag-of-Words（BoW）vs Embeddings（p. 5）</h4>
+      <p>早期使用 <strong>Bag-of-Words（詞袋模型）</strong>，忽略詞序、只統計每個字出現幾次；現代則多用語言模型產生的語意向量 <strong>Embeddings</strong>。</p>
+      <h4>Stop Words（停用詞，p. 6）</h4>
+      <p>高頻但資訊量低的功能詞（如 <code>the</code>, <code>a</code>, <code>to</code>）組成 <strong>Stop list</strong>。早期檢索前會先移除，但有一個經典問題：<strong>會讓片語搜尋變得困難</strong>（例如把 <code>"to be or not to be"</code> 中的 <code>"not"</code> 刪掉就完全變意！）。因此現代 IR 系統已較少主動刪除停用詞。</p>
+    </div>
+    <div class="card">
+      <h4>Inverted Index（倒排索引，p. 7）</h4>
+      <p>快速找到包含查詢字詞之候選文件的高效資料結構：以「字詞」為鍵，指向該字的<strong>文件頻率（Document freq.）</strong>與 <strong>Postings list</strong>（記錄 <code>Document ID [Term counts]</code>）：</p>
+      <div class="math" style="font-size:15.5px;margin:10px 0">
+        <span class="line">love {2}　→　1 [1] → 3 [1]</span>
+        <span class="line">nurse {2}　→　1 [1] → 4 [1]</span>
+        <span class="line">sweet {3}　→　1 [2] → 2 [1] → 3 [1]</span>
+      </div>
+      <p class="small">例：<code>sweet {3}</code> 代表出現在 3 篇文件中，分別是文件 1（出現 2 次）、文件 2（1 次）、文件 3（1 次）。</p>
+    </div>
+  </div>
+
+  <h3>Term-Document Matrix、共現矩陣與 Cosine 相似度（pp. 8–13）</h3>
+  <ul>
+    <li><strong>Term-Document Matrix（pp. 8–10）</strong>：每一欄（Column）是「文件的向量」（例：莎士比亞兩部喜劇 <em>As You Like It</em> 與 <em>Twelfth Night</em> 的 <code>fool</code>、<code>wit</code> 多、<code>battle</code> 少，向量相似）；每一列（Row）則是「字詞的向量」。</li>
+    <li><strong>Term-Term Matrix（共現矩陣，p. 11）</strong>：統計某個中心詞在 <code>±4</code> 個字視窗內與其他詞同時出現的次數（例：<code>cherry</code> 與 <code>pie</code> 共現 442 次；<code>digital</code>、<code>information</code> 與 <code>computer</code>、<code>data</code> 高頻共現）。</li>
+    <li><strong>Cosine Similarity（餘弦相似度，pp. 12–13）</strong>：計算兩向量夾角餘弦值，不受文件長度（向量大小）影響：
+      <div class="math">
+        <span class="line">cosine(<strong>v</strong>, <strong>w</strong>) = (<strong>v</strong> · <strong>w</strong>) / (|<strong>v</strong>| |<strong>w</strong>|) = Σ(v<sub>i</sub>w<sub>i</sub>) / ( √Σv<sub>i</sub>² · √Σw<sub>i</sub>² )</span>
+        <span class="line"><small>講義實算（p. 12）：cos(cherry, information) = <strong>0.017</strong>（近乎垂直）；cos(digital, information) = <strong>0.996</strong>（近乎同向）！</small></span>
+      </div>
+    </li>
+  </ul>
+
+  <h3>TF-IDF 完整公式與常見考點（pp. 8, 14–17）</h3>
+  <p>單看詞頻會遇到矛盾：高頻詞有助於代表主題（如 <code>computer</code>），但過度高頻的詞（如 <code>it</code>, <code>the</code>, <code>good</code>）反而沒有鑑別力。因此結合 <strong>TF</strong> 與 <strong>IDF</strong>：</p>
+  <div class="math">
+    <span class="line"><strong>TF（取對數權重）：</strong>　tf<sub>t,d</sub> = log₁₀( count(t, d) + 1 )</span>
+    <span class="line"><strong>IDF（逆文件頻率）：</strong>　idf<sub>t</sub> = log₁₀( N / df<sub>t</sub> )　<small>（N 為總文件數，莎士比亞例 N = 37）</small></span>
+    <span class="line"><strong>TF-IDF：</strong>　w<sub>t,d</sub> = log₁₀( count(t, d) + 1 ) × log₁₀( N / df<sub>t</sub> )</span>
+  </div>
+
+  <div class="box warn">
+    <span class="badge warn-b">必分清楚 · p. 15–17</span>
+    <p><strong>Document Frequency（df<sub>t</sub>）≠ Collection Frequency！</strong></p>
+    <ul>
+      <li><code>Romeo</code> 與 <code>action</code> 在莎士比亞全集中的總出現次數（Collection Frequency）都是 <strong>113 次</strong>，但 <code>Romeo</code> 只出現在 <strong>df = 1</strong> 部劇中（<code>idf = log₁₀(37/1) = 1.57</code>，極具鑑別力）；而 <code>action</code> 出現在 <strong>df = 31</strong> 部劇中（鑑別力低）。</li>
+      <li>如果某字出現在全部 37 部劇（如 <code>good</code>、<code>sweet</code>，<code>df = 37</code>），則 <code>idf = log₁₀(37/37) = 0</code>，最終 TF-IDF 全部歸零！</li>
+      <li><strong>實算驗算（p. 17）</strong>：<code>battle</code> 在 <em>As You Like It</em> 中 <code>count = 1</code>、<code>df = 21</code>（<code>idf = 0.246</code>），故 TF-IDF = <code>log₁₀(1+1) × 0.246 = 0.301 × 0.246 ≈ 0.074</code>。</li>
+    </ul>
+  </div>
+
+  <h3>BM25：RAG 中最廣泛使用的詞彙檢索公式（p. 18）</h3>
+  <p>BM25 是 TF-IDF 的進階變體，透過改良 TF 權重解決兩大問題：<strong>(1) 文件長度正規化（Document length）</strong>（避免長文章因字數多而佔便宜）與 <strong>(2) 詞頻飽和（TF Saturation）</strong>（同一個字出現 100 次不該是出現 10 次的 10 倍重要）：</p>
+  <div class="math">
+    <span class="line">BM25(q, d) = Σ<sub>t ∈ q</sub> <span class="hl-blue">log(N / df<sub>t</sub>)</span> · [ tf<sub>t,d</sub> / ( k · ( 1 − b + b · (|d| / |d<sub>avg</sub>|) ) + tf<sub>t,d</sub> ) ]</span>
+    <span class="line"><small>其中 k 控制詞頻飽和速度（tf → ∞ 時 weighted tf 趨近飽和上限 1），b ∈ [0, 1] 控制文件長度懲罰強度。</small></span>
+  </div>
+</section>
+
+<!-- ==================== 14 IR Evaluation ==================== -->
+<section id="ir-eval">
+  <div class="page">14 / IR EVALUATION METRICS · Part III pp. 19–22</div>
+  <h2>資訊檢索評估指標：Precision/Recall、AUC、NDCG 與 MRR</h2>
+
+  <h3>1. Precision、Recall、F1 與 F<sub>β</sub>（p. 19）</h3>
+  <div class="math">
+    <span class="line"><strong>Precision（精確率）</strong> P = TP / (TP + FP) = |{relevant} ∩ {retrieved}| / |{<strong>retrieved</strong>}|</span>
+    <span class="line"><strong>Recall（召回率 = TPR）</strong> R = TP / (TP + FN) = |{relevant} ∩ {retrieved}| / |{<strong>relevant</strong>}|</span>
+    <span class="line"><strong>F1-Score</strong> = 2(P × R) / (P + R)　<small>（調和平均 Harmonic mean）</small></span>
+    <span class="line"><strong>F<sub>β</sub>-Score</strong> = [(1 + β²) · P × R] / [β² P + R]　<small>（β &gt; 1 更重視 Recall；β &lt; 1 更重視 Precision）</small></span>
+  </div>
+
+  <h3>2. AUC — Area Under the ROC Curve（p. 20）</h3>
+  <ul>
+    <li><strong>ROC 曲線</strong>：橫軸為 <code>FPR = FP / (FP + TN)</code>（偽陽率），縱軸為 <code>TPR = TP / (TP + FN)</code>（真陽率），隨著分類門檻從高（T1，保守，低 FPR/低 TPR）調低（T2，寬鬆，高 FPR/高 TPR）畫出的曲線。</li>
+    <li><strong>AUC 計算與範圍</strong>：以<strong>梯形近似法（trapezoidal approximations）</strong>計算曲線下面積。<strong>Random（隨機猜測）= 0.5</strong>、<strong>Informative = (0.5, 1)</strong>、<strong>Perfect = 1</strong>。</li>
+  </ul>
+
+  <h3>3. NDCG（Normalized Discounted Cumulative Gain，p. 21）</h3>
+  <p>Precision/Recall 只能處理「相關／不相關」二元標籤，且不考慮排序先後。<strong>NDCG</strong> 支援<strong>分級相關度（graded relevance <code>rel<sub>i</sub></code>）</strong>，並透過對數折現懲罰排在後面的結果：</p>
+  <div class="math">
+    <span class="line">CG<sub>p</sub> = Σ<sub>i=1..p</sub> rel<sub>i</sub>　<small>（不看順序，直接加總）</small></span>
+    <span class="line">DCG<sub>p</sub> = Σ<sub>i=1..p</sub> rel<sub>i</sub> / log₂(i + 1)　<small>（排名 i 越後面，分母越大、折扣越多）</small></span>
+    <span class="line">nDCG<sub>p</sub> = DCG<sub>p</sub> / IDCG<sub>p</sub>　<small>（IDCG 為把 rel<sub>i</sub> 由大到小排成理想順序後的 DCG）</small></span>
+  </div>
+  <div class="example">
+    <span class="badge tip">講義原題驗算 · p. 21</span>
+    <p>某查詢回傳前 6 篇的相關度為 <code>[3, 2, 3, 0, 1, 2]</code>：<br>
+    • <code>CG₆ = 3 + 2 + 3 + 0 + 1 + 2 = 11</code><br>
+    • <code>DCG₆ = 3/log₂(2) + 2/log₂(3) + 3/log₂(4) + 0/log₂(5) + 1/log₂(6) + 2/log₂(7) = 3 + 1.262 + 1.5 + 0 + 0.387 + 0.712 = 6.861</code><br>
+    • 理想排序（Ideal Ordering）為 <code>[3, 3, 2, 2, 1, 0]</code> → <code>IDCG₆ = 7.141</code><br>
+    • <code>nDCG₆ = 6.861 / 7.141 = <strong>0.961</strong></code></p>
+  </div>
+
+  <h3>4. MRR（Mean Reciprocal Rank，p. 22）</h3>
+  <p>適用於「使用者只想找第一個正確答案」的問答／搜尋情境：<strong>只看第一個相關答案出現的排名 <code>rank<sub>i</sub></code></strong>，取其倒數再對所有查詢平均；若完全沒有正確結果，則該查詢的 reciprocal rank = <strong>0</strong>。</p>
+  <div class="math">
+    <span class="line">MRR = (1 / |Q|) Σ<sub>i=1..|Q|</sub> (1 / rank<sub>i</sub>)</span>
+    <span class="line"><small>講義原題（p. 22）：3 筆查詢的正確答案分別排在第 3、2、1 名 → MRR = (1/3 + 1/2 + 1) / 3 ≈ <strong>0.61</strong>。</small></span>
+  </div>
+
+  <!-- Interactive Lab 06 -->
+  <div class="lab">
+    <span class="badge lab-b">互動實驗 06</span>
+    <h3>NDCG 排序實驗室 &amp; BM25 詞頻飽和模擬器</h3>
+    <p class="small">上方調整前 6 名文件的相關度（預設為講義 p. 21 的 <code>[3, 2, 3, 0, 1, 2]</code>），觀察排前面與排後面如何影響 nDCG；下方調整 BM25 參數觀察詞頻飽和與文件長度懲罰。</p>
+    <div class="controls three">
+      <label for="ndcg-r1">第 1 名 rel₁：<output id="ndcg-r1-val">3</output><input id="ndcg-r1" type="range" min="0" max="3" step="1" value="3"></label>
+      <label for="ndcg-r2">第 2 名 rel₂：<output id="ndcg-r2-val">2</output><input id="ndcg-r2" type="range" min="0" max="3" step="1" value="2"></label>
+      <label for="ndcg-r3">第 3 名 rel₃：<output id="ndcg-r3-val">3</output><input id="ndcg-r3" type="range" min="0" max="3" step="1" value="3"></label>
+      <label for="ndcg-r4">第 4 名 rel₄：<output id="ndcg-r4-val">0</output><input id="ndcg-r4" type="range" min="0" max="3" step="1" value="0"></label>
+      <label for="ndcg-r5">第 5 名 rel₅：<output id="ndcg-r5-val">1</output><input id="ndcg-r5" type="range" min="0" max="3" step="1" value="1"></label>
+      <label for="ndcg-r6">第 6 名 rel₆：<output id="ndcg-r6-val">2</output><input id="ndcg-r6" type="range" min="0" max="3" step="1" value="2"></label>
+    </div>
+    <div id="ndcg-readout" class="readout" aria-live="polite"></div>
+    <div class="controls three">
+      <label for="bm-k">BM25 飽和參數 k：<output id="bm-k-val">1.5</output><input id="bm-k" type="range" min="0.2" max="4" step="0.1" value="1.5"></label>
+      <label for="bm-b">長度正規化 b：<output id="bm-b-val">0.75</output><input id="bm-b" type="range" min="0" max="1" step="0.05" value="0.75"></label>
+      <label for="bm-len">文件長度比 |d|/|d<sub>avg</sub>|：<output id="bm-len-val">1.0</output><input id="bm-len" type="range" min="0.3" max="3.0" step="0.1" value="1.0"></label>
+    </div>
+    <svg id="bm-chart" class="chart" viewBox="0 0 700 220" role="img" aria-label="BM25 weighted TF 飽和曲線"></svg>
+    <div id="bm-readout" class="readout" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ==================== 15 RAG ==================== -->
+<section id="rag">
+  <div class="page">15 / RETRIEVAL-AUGMENTED GENERATION · Part III pp. 23–28</div>
+  <h2>RAG（檢索增強生成）：讓 LLM 外掛非參數記憶</h2>
+
+  <h3>為什麼需要 RAG？LLM 面臨的兩大痛點（p. 23）</h3>
+  <ol>
+    <li><strong>LLM Hallucination（幻覺問題）</strong>：在部分法律領域幻覺率高達 <strong>69%～88%</strong>，且靠重新訓練（Retraining）更新知識成本過於昂貴。</li>
+    <li><strong>Proprietary Data（專有／機密資料問答）</strong>：醫療應用、企業內部機密資料不可能事先放進公開預訓練語料中。</li>
+  </ol>
+  <p><strong>解法</strong>：先用 IR 技術從外部知識庫檢索出相關文件，再交給 LLM 根據這些文件生成答案，大幅降低幻覺！</p>
+
+  <h3>經典論文架構：Parametric vs Non-Parametric Memory（NeurIPS 2020，pp. 24–25）</h3>
+  <p>論文：<em>"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"</em>（NeurIPS 2020）。將系統分成兩大記憶模組，且可進行<strong>端對端聯合微調（End-to-End Joint Learning）</strong>：</p>
+  <div class="grid-2">
+    <div class="box">
+      <h4>Generator（<code>p<sub>θ</sub></code>）＝ Parametric Memory（參數記憶）</h4>
+      <p>預訓練的 Sequence-to-Sequence（seq2seq）模型（如 BART），知識儲存在神經網路權重參數中。</p>
+    </div>
+    <div class="box teal">
+      <h4>Retriever（<code>p<sub>η</sub></code>）＝ Non-Parametric Memory（非參數記憶）</h4>
+      <p>包含 <strong>Query Encoder <code>q(x)</code></strong> 與 <strong>Document Index <code>d(z)</code></strong>（例如 Wikipedia）。透過 <strong>MIPS（Maximum Inner Product Search）</strong>快速找出最相關的 top-K 文件 <code>z<sub>i</sub></code>。更新知識只需替換文件庫，不需重訓 LLM！</p>
+    </div>
+  </div>
+  <p>關鍵機制（p. 25 紅框重點）：將檢索到的文件 <code>z</code> 視為<strong>潛變數（latent variable）</strong>，並對不同文件的 seq2seq 預測結果進行<strong>邊際化（marginalize）</strong>，反向傳播同時更新 Query Encoder <code>q</code> 與 Generator <code>p<sub>θ</sub></code>。</p>
+
+  <h3>🔥 RAG-Sequence vs RAG-Token（必考公式差異，p. 26）</h3>
+  <p>設檢索器為 <code>p<sub>η</sub></code>、生成器為 <code>p<sub>θ</sub></code>、查詢為 <code>x</code>、文件為 <code>z</code>、輸出序列為 <code>y = (y₁, …, y<sub>N</sub>)</code>：</p>
+  <div class="math">
+    <span class="line"><span class="hl-blue">RAG-Sequence（Σ 在外、Π 在內 → 整句都用「同一份文件」）：</span></span>
+    <span class="line">p<sub>RAG-Sequence</sub>(y | x) ≈ Σ<sub>z ∈ top-k</sub> p<sub>η</sub>(z | x) · Π<sub>i=1..N</sub> p<sub>θ</sub>(y<sub>i</sub> | x, <strong>z</strong>, y<sub>1:i−1</sub>)</span>
+    <span class="line"><span class="hl-red">RAG-Token（Π 在外、Σ 在內 → 生成每個字都可換「不同文件」）：</span></span>
+    <span class="line">p<sub>RAG-Token</sub>(y | x) ≈ Π<sub>i=1..N</sub> Σ<sub>z ∈ top-k</sub> p<sub>η</sub>(z | x) · p<sub>θ</sub>(y<sub>i</sub> | x, <strong>z<sub>i</sub></strong>, y<sub>1:i−1</sub>)</span>
+  </div>
+  <ul>
+    <li><strong>RAG-Sequence</strong>：先對每份 top-k 文件各自生成完整回答，最後把各份文件的機率加權相加（同一個答案只依據<strong>同一份文件</strong>）。</li>
+    <li><strong>RAG-Token</strong>：每生成一個 token <code>y<sub>i</sub></code> 時，都能從不同文件中抽取資訊並加權邊際化，因此一句回答可以融合<strong>多份不同文件</strong>的事實！</li>
+  </ul>
+
+  <h3>實驗成效（pp. 27–28）</h3>
+  <ul>
+    <li><strong>Open-Domain QA（p. 27）</strong>：RAG-Seq（NQ 44.5、TQA 68.0、CT 52.2）與 RAG-Token（WQ 45.5）全面超越 Closed-Book（T5-11B）與其他 Open-Book 方法（REALM、DPR）。</li>
+    <li><strong>人類評估（Jeopardy 問題生成，p. 28）</strong>：在<strong>事實正確性（Factuality）</strong>上，評審認為 <strong>RAG 較佳佔 42.7%</strong>（BART 僅 7.1%）；在<strong>具體性（Specificity）</strong>上，<strong>RAG 較佳佔 37.4%</strong>（BART 僅 16.8%）。</li>
+  </ul>
+</section>
+
+<!-- ==================== 16 總整理與模擬測驗 ==================== -->
 <section id="review">
-  <div class="page">13 / EXAM CHEAT SHEET &amp; QUIZ</div>
+  <div class="page">16 / EXAM CHEAT SHEET &amp; QUIZ</div>
   <h2>考前總複習速查表與互動模擬測驗</h2>
 
   <h3>終極核心對照速查表</h3>
@@ -1007,17 +1207,20 @@ details[open] summary{margin-bottom:10px}
         <tr><td><strong>STN &amp; 3D 表示</strong></td><td>Localisation Net + Grid Generator + Bilinear Sampler</td><td>Voxel 缺點：表面體素僅佔極小比例</td></tr>
         <tr><td><strong>PointNet</strong></td><td>Shared MLP 升維 + Max-Pooling + T-Net (3×3, 64×64)</td><td>分割串接 <strong>1088 = 64 + 1024</strong>；缺 50% 點仍準因 Critical Points</td></tr>
         <tr><td><strong>PointNet++</strong></td><td>Set Abstraction（FPS + Grouping + PointNet）</td><td>解決 PointNet 無局部特徵；MSG 準但貴，MRG 較省；MSG+DP 掉 &lt;1%</td></tr>
+        <tr><td><strong>TF-IDF 與 BM25</strong></td><td><code>log(count+1)·log(N/df)</code>；BM25 考量長度與飽和</td><td><code>df<sub>t</sub></code> 是文件數 ≠ 總次數；出現於全部文件時 <code>idf = 0</code></td></tr>
+        <tr><td><strong>IR 評估指標</strong></td><td>P/R/F1、AUC (0.5~1)、NDCG、MRR</td><td>NDCG 支援分級相關與位置折現；MRR <strong>只看第 1 個相關結果</strong></td></tr>
+        <tr><td><strong>RAG</strong></td><td>Parametric (p<sub>θ</sub>) + Non-parametric (p<sub>η</sub>) + MIPS</td><td>RAG-Sequence（Σ在外，同文件）vs RAG-Token（Π在外，每字可換文件）</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>互動模擬測驗（8 題｜前 3 題專攻 WGAN (8) 必考！）</h3>
+  <h3>互動模擬測驗（11 題｜前 3 題專攻 WGAN (8) 必考，含 IR 與 RAG！）</h3>
   <div id="quiz-container"></div>
   <div id="quiz-score" class="readout" style="font-weight:700;text-align:center">尚未作答，點擊上方選項立即核對解析。</div>
 </section>
 
 <footer class="footer">
-  <p>整理自 NTHU IEEM 林裕訓老師《AI for Content Creation》與《AI for 3D Content》課程講義｜單檔離線互動教學版</p>
+  <p>整理自 NTHU IEEM 林裕訓老師《AI for Content Creation》、《AI for 3D Content》與《Information Retrieval》課程講義｜單檔離線互動教學版</p>
 </footer>
 </main>
 
@@ -1403,7 +1606,77 @@ fpsK.addEventListener('input', renderFPS);
 document.getElementById('fps-reroll').addEventListener('click', () => { randSeed++; renderFPS(); });
 renderFPS();
 
-// ========== 互動模擬測驗（8 題） ==========
+// ========== Lab 06: NDCG & BM25 Simulator ==========
+const ndcgSliders = [1,2,3,4,5,6].map(i => document.getElementById('ndcg-r' + i));
+const ndcgReadout = document.getElementById('ndcg-readout');
+function renderNDCG() {
+  const rels = ndcgSliders.map((el, i) => {
+    const v = +el.value;
+    document.getElementById('ndcg-r' + (i + 1) + '-val').textContent = v;
+    return v;
+  });
+  const cg = rels.reduce((a, b) => a + b, 0);
+  const dcg = rels.reduce((s, r, i) => s + r / Math.log2(i + 2), 0);
+  const ideal = [...rels].sort((a, b) => b - a);
+  const idcg = ideal.reduce((s, r, i) => s + r / Math.log2(i + 2), 0);
+  const ndcg = idcg > 0 ? dcg / idcg : 0;
+  ndcgReadout.innerHTML =
+    `目前排序 <code>[${rels.join(', ')}]</code> → <strong>CG₆ = ${cg}</strong>｜<strong>DCG₆ = ${dcg.toFixed(3)}</strong><br>` +
+    `理想排序 <code>[${ideal.join(', ')}]</code> → <strong>IDCG₆ = ${idcg.toFixed(3)}</strong>｜` +
+    `<strong style="color:#147a73">nDCG₆ = ${ndcg.toFixed(3)}</strong>（把高分移到前排可讓 nDCG 逼近 1.000）`;
+}
+ndcgSliders.forEach(el => el.addEventListener('input', renderNDCG));
+renderNDCG();
+
+const bmK = document.getElementById('bm-k');
+const bmB = document.getElementById('bm-b');
+const bmLen = document.getElementById('bm-len');
+const bmChart = document.getElementById('bm-chart');
+const bmReadout = document.getElementById('bm-readout');
+function renderBM25() {
+  const k = parseFloat(bmK.value);
+  const b = parseFloat(bmB.value);
+  const ratio = parseFloat(bmLen.value);
+  document.getElementById('bm-k-val').textContent = k.toFixed(1);
+  document.getElementById('bm-b-val').textContent = b.toFixed(2);
+  document.getElementById('bm-len-val').textContent = ratio.toFixed(1);
+
+  const denomBase = k * (1 - b + b * ratio);
+  const W = 700, H = 220, padL = 54, padR = 26, baseY = 186, topY = 26;
+  const toX = tf => padL + (tf / 25) * (W - padL - padR);
+  const toY = v => baseY - Math.min(1.15, v) * (baseY - topY) / 1.15;
+
+  let bmPath = '', logPath = '';
+  for (let tf = 0; tf <= 25; tf += 0.5) {
+    const x = toX(tf);
+    const wBm = tf / (denomBase + tf);
+    const wLog = Math.log10(tf + 1) / Math.log10(26);
+    bmPath += (tf === 0 ? 'M' : 'L') + `${x.toFixed(1)},${toY(wBm).toFixed(1)} `;
+    logPath += (tf === 0 ? 'M' : 'L') + `${x.toFixed(1)},${toY(wLog).toFixed(1)} `;
+  }
+  const w1 = 1 / (denomBase + 1);
+  const w10 = 10 / (denomBase + 10);
+  bmChart.innerHTML = `
+    <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#94a3b8"/>
+    <line x1="${padL}" y1="${topY}" x2="${padL}" y2="${baseY}" stroke="#94a3b8"/>
+    <line x1="${padL}" y1="${toY(1)}" x2="${W - padR}" y2="${toY(1)}" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+    <text x="14" y="${toY(1) + 4}" fill="#64748b">1.0</text>
+    <text x="14" y="${baseY + 4}" fill="#64748b">0.0</text>
+    <text x="${W - 100}" y="208" fill="#64748b">詞頻 tf (0 → 25)</text>
+    <path d="${logPath}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="${bmPath}" fill="none" stroke="#147a73" stroke-width="3"/>
+    <circle cx="${toX(1)}" cy="${toY(w1)}" r="4.5" fill="#1a5282"/>
+    <circle cx="${toX(10)}" cy="${toY(w10)}" r="4.5" fill="#b82e24"/>
+    <text x="410" y="42" fill="#147a73" font-weight="700">─ BM25 weighted tf（趨近飽和上限 1）</text>
+    <text x="410" y="62" fill="#64748b">-- 正規化 log(tf+1) 對照</text>`;
+  bmReadout.innerHTML =
+    `長度正規化係數 k(1−b+b·|d|/|d<sub>avg</sub>|) = <strong>${denomBase.toFixed(2)}</strong>｜` +
+    `tf = 1 時權重 <strong>${w1.toFixed(3)}</strong>；tf = 10 時權重 <strong>${w10.toFixed(3)}</strong>（倍數僅 ${(w10/w1).toFixed(2)}×，有效抑制詞頻暴衝；調高 |d|/|d<sub>avg</sub>| 可見長文件權重下降）。`;
+}
+[bmK, bmB, bmLen].forEach(el => el.addEventListener('input', renderBM25));
+renderBM25();
+
+// ========== 互動模擬測驗（11 題） ==========
 const quizData = [
   {
     hot: true,
@@ -1500,6 +1773,42 @@ const quizData = [
     ],
     ans: 3,
     exp: '講義第 41 頁明確指出：MSG+DP（Dropout）在測試點數從 1024 降到 256 時，效能下降「不到 1%」（drops by less than 1%）！'
+  },
+  {
+    hot: false,
+    q: '【IR：TF-IDF 與 BM25】在莎士比亞 37 部劇集中，某字出現在全部 37 部劇裡（df = 37），則其 IDF 值為何？另外 BM25 相比標準 TF-IDF 主要額外考量了哪兩件事？',
+    opts: [
+      'A. IDF = 1；BM25 考量停用詞刪除與語意向量',
+      'B. IDF = 0；BM25 考量文件長度（Document length）與詞頻飽和（TF Saturation）',
+      'C. IDF = 37；BM25 只計算 Collection Frequency',
+      'D. IDF = log(37)；BM25 移除 IDF 項'
+    ],
+    ans: 1,
+    exp: 'Part III 第 16、18 頁：idf = log(N/df) = log(37/37) = 0（如 good、sweet）；BM25 透過改良 TF 權重，同時解決文件長度正規化與詞頻飽和問題，廣泛用於 RAG。'
+  },
+  {
+    hot: false,
+    q: '【IR 評估指標】關於 NDCG 與 MRR 的比較，下列敘述何者正確？',
+    opts: [
+      'A. MRR 會把所有相關文件的排名倒數全部加總；NDCG 只看第一個相關文件',
+      'B. NDCG 支援分級相關度（graded relevance）並對較後排名做對數折現；MRR 只考慮「第一個」相關答案的排名，若無正確結果則為 0',
+      'C. 兩者都不受排序先後影響',
+      'D. AUC = 0.5 代表完美分類器'
+    ],
+    ans: 1,
+    exp: 'Part III 第 20–22 頁：AUC = 0.5 是隨機猜測、1 才是完美；NDCG 支援多級相關度與位置折現（DCG/IDCG）；MRR 明確「Only the 1st relevant answer is considered」，找不到則給 0。'
+  },
+  {
+    hot: false,
+    q: '【RAG 架構】關於 RAG-Sequence 與 RAG-Token（Part III 第 26 頁），下列哪一項描述正確？',
+    opts: [
+      'A. RAG-Sequence 在生成每個 token 時可以切換不同文件；RAG-Token 整句只能用同一份文件',
+      'B. RAG-Sequence 整句使用同一份檢索文件（Σ 在外、Π 在內）；RAG-Token 生成每個 target token 時都能抽樣不同潛在文件（Π 在外、Σ 在內）',
+      'C. RAG 中的 Retriever 屬於 Parametric Memory，Generator 屬於 Non-parametric Memory',
+      'D. RAG 訓練時只能凍結 Retriever，無法聯合微調'
+    ],
+    ans: 1,
+    exp: 'Part III 第 24–26 頁：Generator 是 Parametric memory、Retriever+Index 是 Non-parametric memory，兩者可端對端聯合微調；RAG-Sequence 整句用同一份文件（Σ在外），RAG-Token 每個 token 可換不同文件（Π在外）。'
   }
 ];
 
