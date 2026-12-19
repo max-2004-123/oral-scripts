@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 ｜資訊檢索評估練習</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f0;color:#163747;font:17px/1.7 system-ui;margin:0 auto;max-width:760px;padding:24px 15px 80px}a,b,h2{color:#00695e}h1{font-size:clamp(26px,5vw,38px);margin:10px 0}h2{font-size:21px;margin:36px 0 12px}article,header{padding:20px;background:white;border-radius:16px;margin:12px 0;border:1px solid #dae3dd}header{background:#113b47;color:white;position:sticky;top:4px;z-index:1;padding:12px 16px}progress{width:100%;accent-color:#41c6ae;display:block;height:9px;margin-top:7px}button,input,select{font:inherit;border:1px solid #abbfb9;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer;background:#00695e;color:white;border:none;padding:9px 16px}button:disabled{opacity:.5}select,input{width:100%;background:#fafbf8;margin:12px 0;color:#163747}aside{padding:12px;margin-top:12px;background:#e2f5eb;border-radius:8px}aside.bad{background:#fff0df;color:#823706}footer{display:flex;gap:10px;flex-wrap:wrap}small{color:#506975}
+</style>
+<a href="11-13_人工智慧詳細教學與Diffusers實作.html#ir-eval">← 回第 14 節講義</a>
+<h1>搜尋結果，怎麼評分？</h1>
+16 題自測 · 數值可填小數或百分比，非整數請至少保留三位小數。每題送出後顯示詳解，進度保留在這台裝置。
+<header><span id="statusText" aria-live="polite"></span><progress max="16" value="0"></progress></header>
+<main></main><footer><button id="retry">重練錯題</button><button id="reset">全部重做</button></footer>
+<script>
+const groups=[
+['01　找得準、找得全嗎？','資料庫有 100 篇論文，其中 20 篇相關。搜尋系統回傳 15 篇，其中 12 篇相關。',[
+['Precision 是多少？',.8,'回傳 15 篇，命中 12 篇。P = 12 ÷ 15 = 0.8。'],
+['Recall 是多少？',.6,'分母換成所有相關文件。R = 12 ÷ 20 = 0.6。'],
+['F1 是多少？',24/35,'TP = 12、FP = 3、FN = 8。F1 = 2TP ÷ (2TP + FP + FN) = 24 ÷ 35 ≈ 0.686。'],
+['怕漏掉重要論文，想讓 Recall 權重更高，該用哪個指標？','F₂','β 大於 1 時，Fβ 更重視 Recall。',['F₀.₅','F₁','F₂']],
+['沿用上面的資料，算出 F₂。',60/95,'F₂ = 5PR ÷ (4P + R) = 2.4 ÷ 3.8 ≈ 0.632。']
+]],
+['02　ROC 與 AUC','相關文件的分數是 0.9、0.6、0.4，無關文件是 0.8、0.3。分數越高越相關。',[
+['門檻設為 0.6，含等於門檻的文件。TPR 是多少？',2/3,'3 篇相關文件有 2 篇達標。TPR = Recall = 2 ÷ 3 ≈ 0.667。'],
+['同樣門檻下，FPR 是多少？',.5,'2 篇無關文件中，只有 0.8 被誤選。FPR = FP ÷ (FP + TN) = 1 ÷ 2。'],
+['調低門檻到 0.4，含等於門檻。ROC 上的點怎麼移動？','垂直向上','新加入的 0.4 是相關文件，TPR 升至 1，FPR 仍是 0.5。',['水平向右','垂直向上','向右上方']],
+['把每篇相關文件和每篇無關文件兩兩比較，求 ROC AUC。',4/6,'共 3 × 2 = 6 組。0.9 贏 2 組，0.6 和 0.4 各贏 1 組。AUC = 4 ÷ 6 ≈ 0.667。']
+]],
+['03　NDCG 排名折扣','四篇候選文件依系統排名的相關度為 [1, 3, 0, 2]。採講義的線性增益，排名從 1 開始，折扣分母為 log₂(i + 1)。',[
+['CG@4 是多少？',6,'忽略順序直接加總。1 + 3 + 0 + 2 = 6。'],
+['DCG@4 是多少？',1+3/Math.log2(3)+2/Math.log2(5),'1 ÷ 1 + 3 ÷ log₂(3) + 0 ÷ 2 + 2 ÷ log₂(5) ≈ 3.754。'],
+['IDCG@4 是多少？',3+2/Math.log2(3)+.5,'理想順序為 [3, 2, 1, 0]。3 + 2 ÷ log₂(3) + 1 ÷ 2 ≈ 4.762。'],
+['NDCG@4 是多少？',(1+3/Math.log2(3)+2/Math.log2(5))/(3+2/Math.log2(3)+.5),'實際 DCG 除以理想 DCG，約 3.754 ÷ 4.762 ≈ 0.788。'],
+['只看前兩名，NDCG@2 是多少？',(1+3/Math.log2(3))/(3+2/Math.log2(3)),'實際前兩名是 [1, 3]，理想前兩名要從全部候選中挑 [3, 2]。2.893 ÷ 4.262 ≈ 0.679。']
+]],
+['04　第一個答案在哪裡？','每次查詢只看第一個相關結果。',[
+['四次查詢首次命中的名次是 1、4、未命中、2。MRR 是多少？',.4375,'未命中算 0，仍計入分母。(1 + 1/4 + 0 + 1/2) ÷ 4 = 0.4375。'],
+['同一查詢的兩組排名 A = [1, 0, 1]、B = [1, 1, 0]，1 表示相關。哪個敘述正確？','RR 相同，B 的 NDCG@3 較高','兩組第一名都命中，RR 都是 1。B 讓另一篇相關文件排在第二名，折扣較少。',['B 的 RR 較高','RR 相同，B 的 NDCG@3 較高','兩項指標都相同']]
+]]]
+const key='ir14-v1', $=s=>document.querySelector(s)
+let saved={}
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function valid(v,a){
+if(typeof a==='string')return v===a
+if(!/^\d*\.?\d+%?$/.test(v))return false
+return Math.abs(parseFloat(v)/(v.endsWith('%')?100:1)-a)<=.00051
+}
+function update(){
+let list=Object.values(saved),n=list.length,c=list.filter(e=>e.ok).length
+$('#statusText').textContent='已答 '+n+' / 16　答對 '+c+'　待複習 '+(n-c)
+$('progress').value=n
+$('#retry').disabled=n===c
+try{localStorage.setItem(key,JSON.stringify(saved))}catch{}
+}
+function draw(){
+let i=0,m=$('main');m.innerHTML=''
+for(let [title,intro,qs] of groups){
+m.insertAdjacentHTML('beforeend','<h2>'+title+'</h2><p>'+intro+'</p>')
+for(let [q,a,why,opts] of qs){
+let id=++i, box=document.createElement('article')
+box.innerHTML='<form><label><b>'+id+'　</b>'+q+(opts?'<select required><option value="">選擇答案</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input required inputmode="decimal" placeholder="輸入數值" autocomplete="off">')+'</label><button>核對答案</button></form><aside hidden aria-live="polite"></aside>'
+m.append(box)
+let f=box.firstChild,x=f.elements[0],msg=box.lastChild
+function show({v,ok}){
+x.value=v;x.disabled=true;f.elements[1].hidden=true;msg.hidden=false;msg.className=ok?'':'bad';msg.textContent=(ok?'✓ 答對了。':'再想一下。')+why
+}
+if(saved[id])show(saved[id])
+f.onsubmit=e=>{e.preventDefault();let v=x.value.trim().replace('％','%');if(!opts&&!/^\d*\.?\d+%?$/.test(v)){alert('請輸入小數或百分比');return}show(saved[id]={v,ok:valid(v,a)});update()}
+}}
+update()
+}
+$('#retry').onclick=()=>{for(let k in saved)if(!saved[k].ok)delete saved[k];draw();document.querySelector('input:enabled,select:enabled')?.focus()}
+$('#reset').onclick=()=>{if(confirm('清除全部作答紀錄？')){saved={};draw();scrollTo(0,0)}}
+draw()
+</script></html>
