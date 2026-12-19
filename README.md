@@ -12,6 +12,7 @@
 
 ## 人工智慧課程教學
 
+- [人工智慧全範圍練習｜67 題](https://max-2004-123.github.io/oral-scripts/人工智慧/ai-practice.html) · 生成模型、3D、IR、RAG、Diffusers
 - [第 14 節資訊檢索評估｜16 題互動練習](https://max-2004-123.github.io/oral-scripts/人工智慧/ir14.html)
 - [第 11–13 章人工智慧詳細教學與 Diffusers 實作](人工智慧/11-13_人工智慧詳細教學與Diffusers實作.html) 涵蓋 3D 點雲、生成模型與資訊檢索，附 13 題詳解及 17 題互動測驗。下載後可離線閱讀。
 

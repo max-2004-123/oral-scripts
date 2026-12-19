@@ -1,0 +1,703 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI ｜全範圍練習</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f0;color:#163747;font:17px/1.7 system-ui;margin:0 auto;max-width:760px;padding:24px 15px 80px}a,b,h2{color:#00695e}h1{font-size:clamp(26px,5vw,38px);margin:10px 0}h2{font-size:21px;margin:36px 0 12px}article,header{padding:20px;background:white;border-radius:16px;margin:12px 0;border:1px solid #dae3dd}header{background:#113b47;color:white;position:sticky;top:4px;z-index:1;padding:12px 16px}progress{width:100%;accent-color:#41c6ae;display:block;height:9px;margin-top:7px}button,input,select{font:inherit;border:1px solid #abbfb9;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer;background:#00695e;color:white;border:none;padding:9px 16px}button:disabled{opacity:.5}select,input{width:100%;background:#fafbf8;margin:12px 0;color:#163747}aside{padding:12px;margin-top:12px;background:#e2f5eb;border-radius:8px}aside.bad{background:#fff0df;color:#823706}footer{display:flex;gap:10px;flex-wrap:wrap}small{color:#506975}
+</style>
+<a href="11-13_人工智慧詳細教學與Diffusers實作.html">← 回完整講義</a>
+<h1>人工智慧｜全範圍練習</h1>
+67 題自測 · 32 題選擇、35 題手算 · 數值可填小數或百分比，非整數請至少保留三位小數。每題送出後顯示詳解，進度保留在這台裝置。
+<header><span id="statusText" aria-live="polite"></span><progress max="67" value="0"></progress></header>
+<label>練習範圍<select id="scope"><option value="-1">全部章節</option></select></label><main></main><footer><button id="retry">全卷錯題重練</button><button id="reset">全部重做</button></footer>
+<script>
+const groups=[
+ [
+  "01　AE 與 VAE",
+  "",
+  [
+   [
+    "AE 重建訓練圖很清楚，從標準常態抽樣卻生成怪圖。最直接的解釋是？",
+    "潛在分布未受約束",
+    "重建只要求訓練樣本能被還原，沒有保證常態抽樣會落在解碼器熟悉的區域。",
+    [
+     "重建誤差一定過高",
+     "輸入影像解析度太高",
+     "解碼器缺少分類標籤",
+     "潛在分布未受約束"
+    ]
+   ],
+   [
+    "VAE 單維的 μ = 2、σ² = 4，抽到 ε = 0.5。重參數化後 z 為多少？",
+    3,
+    "z = μ + σε。先對變異數開根號，得到 2 + 2 × 0.5 = 3。"
+   ],
+   [
+    "高斯後驗的 μ = 0、σ² = 1，先驗也是標準常態。哪一項必為零？",
+    "KL 散度",
+    "兩個分布相同，KL 為零。這仍無法保證解碼器重建正確。",
+    [
+     "KL 散度",
+     "取樣雜訊",
+     "重建損失",
+     "解碼誤差"
+    ]
+   ]
+  ]
+ ],
+ [
+  "02　IS 與 FID",
+  "",
+  [
+   [
+    "模型每個類別只複製一張清晰樣本，各類數量相等。IS 最容易漏掉什麼？",
+    "類別內的重複",
+    "IS 看單張分類信心和整批類別分布，同類別內重複仍可能高分。",
+    [
+     "單張分類的猶豫",
+     "類別內的重複",
+     "類別間的不均",
+     "整批類別的偏斜"
+    ]
+   ],
+   [
+    "同一批真圖、相同特徵網路和樣本數下，A 的 FID 是 18，B 是 12。能支持哪項結論？",
+    "B 的特徵統計更接近真圖",
+    "FID 越低代表特徵分布的均值與共變異數整體更接近，沒有直接評估文字。",
+    [
+     "B 的文字提示符合度更高",
+     "B 的特徵統計更接近真圖",
+     "A 的人類偏好分數更高",
+     "A 的特徵統計更接近真圖"
+    ]
+   ],
+   [
+    "一維特徵兩組均值為 2、5，變異數相同。FID 中的均值平方距離為多少？",
+    9,
+    "均值差的平方為 (2 − 5)² = 9。"
+   ]
+  ]
+ ],
+ [
+  "03　GAN 與 DCGAN",
+  "",
+  [
+   [
+    "訓練 G 時把假圖 detach 後才送進 D，且 G 只用對抗損失。哪裡出問題？",
+    "梯度回不到 G",
+    "detach 切斷假圖到 G 的計算路徑。固定 D 的參數仍應保留對輸入的梯度。",
+    [
+     "D 會變成生成器",
+     "G 收到反向標籤",
+     "梯度回不到 G",
+     "D 無法算出分數"
+    ]
+   ],
+   [
+    "DCGAN 從 4 × 4 開始，每層把邊長加倍。到 64 × 64 需要幾次放大？",
+    4,
+    "4 → 8 → 16 → 32 → 64，共四次。"
+   ],
+   [
+    "固定同一個 G，只更新 D。再次輸入相同 z，忽略隨機層和統計量變化，何者可能改變？",
+    "D 給假圖的分數",
+    "G 的映射沒有改變，但判別器更新後可對相同圖片打出不同分數。",
+    [
+     "G 的卷積核權重",
+     "輸入向量的維度",
+     "D 給假圖的分數",
+     "G 生成的像素值"
+    ]
+   ]
+  ]
+ ],
+ [
+  "04　Wasserstein 距離與 Lipschitz",
+  "",
+  [
+   [
+    "兩條平行線上的機率質量分布完全相同，僅水平相隔 2.5。單位質量、歐氏成本下 W₁ 是多少？",
+    2.5,
+    "把每一點平移 2.5 就能對齊，總質量為 1，成本為 2.5。"
+   ],
+   [
+    "兩個分布始終互不重疊，且平移距離從 5 縮到 2。理想平行線例子中哪個描述正確？",
+    "JSD 不變，W₁ 降低",
+    "互斥分布的 JSD 保持 log 2，W₁ 從 5 降為 2。",
+    [
+     "兩種距離都會不變",
+     "JSD 降低，W₁ 不變",
+     "兩種距離都會降低",
+     "JSD 不變，W₁ 降低"
+    ]
+   ],
+   [
+    "兩輸入相距 0.4，Critic 分數相差 1.2。光看這一對，K 至少多大？",
+    3,
+    "1.2 ≤ K × 0.4，因此 K ≥ 3。這只是下界，其他點對可能要求更大。"
+   ],
+   [
+    "若 f(x) = 0.6x + 10，哪一項正確？",
+    "滿足 1-Lipschitz",
+    "限制的是輸出差與輸入差的比例。截距相消，斜率絕對值 0.6 小於 1。",
+    [
+     "輸出超過 1 就違反",
+     "截距過大所以違反",
+     "滿足 1-Lipschitz",
+     "斜率必須剛好為 1"
+    ]
+   ]
+  ]
+ ],
+ [
+  "05　WGAN 訓練與梯度懲罰",
+  "",
+  [
+   [
+    "原始 WGAN 的 Critic 最後一層如何輸出？",
+    "線性實數分數",
+    "目標使用兩組平均分數之差，因此可直接輸出實數。",
+    [
+     "Tanh 限幅分數",
+     "Sigmoid 真實機率",
+     "Softmax 類別機率",
+     "線性實數分數"
+    ]
+   ],
+   [
+    "ncritic = 5，完成 12 次 G 更新，每輪都按固定比例更新。Critic 共更新幾次？",
+    60,
+    "每輪先更新 Critic 五次，5 × 12 = 60。"
+   ],
+   [
+    "哪一組符合原始 WGAN 與 WGAN-GP 論文的典型設定？",
+    "裁剪配 RMSProp，GP 配 Adam",
+    "原始版本用權重裁剪與 RMSProp。改用梯度懲罰的版本可以搭配 Adam。",
+    [
+     "裁剪配 RMSProp，GP 配 Adam",
+     "裁剪配 Adam，GP 也配 Adam",
+     "裁剪配 Adam，GP 配 RMSProp",
+     "裁剪配 RMSProp，GP 也配 RMSProp"
+    ]
+   ],
+   [
+    "某插值點的輸入梯度範數是 1.4，λ = 10。雙側 GP 在該點的懲罰是多少？",
+    1.6,
+    "10 × (1.4 − 1)² = 1.6。懲罰的是梯度範數偏離 1 的程度。"
+   ]
+  ]
+ ],
+ [
+  "06　條件生成與影像翻譯",
+  "",
+  [
+   [
+    "cGAN 訓練時只把類別 y 給 G，D 只看圖片。D 最難直接檢查什麼？",
+    "圖片與標籤是否相符",
+    "D 沒有看到要求的類別，無從判斷這張真實感很高的貓圖是否符合「狗」。",
+    [
+     "圖片色彩是否很自然",
+     "圖片與標籤是否相符",
+     "圖片邊緣是否有瑕疵",
+     "圖片紋理是否像真圖"
+    ]
+   ],
+   [
+    "有同一街景逐像素對齊的邊緣圖與照片。想直接利用配對誤差，哪個組合合適？",
+    "Pix2Pix 加 L1",
+    "配對照片可直接作為 L1 重建目標，Pix2Pix 同時使用條件式對抗損失。",
+    [
+     "WGAN 加梯度懲罰",
+     "CycleGAN 加循環損失",
+     "DCGAN 加真假損失",
+     "Pix2Pix 加 L1"
+    ]
+   ],
+   [
+    "G 把馬轉成斑馬，F 做反向轉換。從斑馬 y 出發，哪個式子檢查循環一致性？",
+    "G(F(y)) ≈ y",
+    "先經 F 回到馬域，再經 G 回到斑馬域，與原本的 y 比較。",
+    [
+     "G(G(y)) ≈ y",
+     "F(F(y)) ≈ y",
+     "F(G(y)) ≈ y",
+     "G(F(y)) ≈ y"
+    ]
+   ]
+  ]
+ ],
+ [
+  "07　DDPM、CLIP 與 DALL·E 2",
+  "",
+  [
+   [
+    "DDPM 採 ε 預測目標。訓練時 U-Net 收到 xₜ 和 t，MSE 的目標是哪一個？",
+    "加入的雜訊 ε",
+    "此參數化直接比較實際雜訊和預測雜訊，排程則決定混合比例。",
+    [
+     "前一步影像 xₜ₋₁",
+     "原始的影像 x₀",
+     "加入的雜訊 ε",
+     "下一步影像 xₜ₊₁"
+    ]
+   ],
+   [
+    "CLIP 一批有 8 組一對一圖文配對。完整 8 × 8 相似度矩陣有幾個非配對位置？",
+    56,
+    "64 個位置中，對角線 8 個正配對，其餘 56 個為非配對。"
+   ],
+   [
+    "DALL·E 2 在文字表徵與圖像解碼器中間，Prior 的主要任務是什麼？",
+    "預測圖像嵌入",
+    "Prior 從文字條件得到 CLIP 圖像嵌入，Decoder 再依嵌入生成影像。",
+    [
+     "壓縮像素尺寸",
+     "判定圖片真假",
+     "預測圖像嵌入",
+     "重建文字序列"
+    ]
+   ]
+  ]
+ ],
+ [
+  "08　Deepfake 與模型穩健性",
+  "",
+  [
+   [
+    "FakeCatcher 類方法分析臉部影片時，主要利用哪種生理線索？",
+    "血流造成的膚色變化",
+    "皮膚反射光的細微時間變化可反映血流脈動，提供辨識線索。",
+    [
+     "嘴型對應的語音節奏",
+     "人臉輪廓的幀間位移",
+     "血流造成的膚色變化",
+     "瞳孔反射的環境亮度"
+    ]
+   ],
+   [
+    "同一分類器在乾淨圖片準確率 96%，受擾圖片為 71%。下降幾個百分點？",
+    25,
+    "直接相減為 25 個百分點。相對降幅則要再除以 96。"
+   ],
+   [
+    "測試時圖片有細微變化，模型預測改變，但權重和訓練集未改。最直接該檢驗什麼？",
+    "輸入擾動穩健性",
+    "比較原樣本與擾動樣本的預測，可檢驗模型對輸入變化的敏感程度。",
+    [
+     "輸入擾動穩健性",
+     "資料標籤一致性",
+     "生成樣本多樣性",
+     "訓練更新的速度"
+    ]
+   ]
+  ]
+ ],
+ [
+  "09　仿射變換與 STN",
+  "",
+  [
+   [
+    "二維仿射映射 x′ = 2x + y + 3、y′ = y − 1。輸入 (2, 4)，求 x′。",
+    11,
+    "2 × 2 + 4 + 3 = 11，另一座標為 3。"
+   ],
+   [
+    "STN 已經預測仿射參數，接下來哪個模組產生取樣座標？",
+    "Grid Generator",
+    "Localization Net 預測參數，Grid Generator 算座標，Sampler 再插值。",
+    [
+     "Grid Generator",
+     "Localization Net",
+     "Bilinear Sampler",
+     "Feature Classifier"
+    ]
+   ],
+   [
+    "雙線性插值剛好取四個像素正中央，四角數值為 2、4、8、10。結果是多少？",
+    6,
+    "正中央四角各占 1/4，總和 24 除以 4 得 6。"
+   ]
+  ]
+ ],
+ [
+  "10　3D 資料表示",
+  "",
+  [
+   [
+    "密集體素每軸從 32 增加到 128，每格位元數不變。總記憶體變成幾倍？",
+    64,
+    "每軸增加 4 倍，總量為 4³ = 64 倍。"
+   ],
+   [
+    "要保留頂點間的連接與三角面，直接交給渲染器。最合適的表示法？",
+    "Mesh 網格",
+    "Mesh 明確記錄面與頂點的關係。點雲本身沒有提供這些連接。",
+    [
+     "Voxel 體素",
+     "Point Cloud 點雲",
+     "Depth Map 深度圖",
+     "Mesh 網格"
+    ]
+   ],
+   [
+    "單張深度圖提高解析度後，仍無法直接量到椅背後方。主要限制是什麼？",
+    "視線受遮擋",
+    "同一視線只記錄可見表面的深度，增加像素數仍看不到被擋住的表面。",
+    [
+     "焦距設定短",
+     "採樣點無序",
+     "灰階層數少",
+     "視線受遮擋"
+    ]
+   ]
+  ]
+ ],
+ [
+  "11　PointNet",
+  "",
+  [
+   [
+    "三個點的特徵為 (2, 7)、(5, 3)、(4, 6)。逐欄 Max Pooling 得到什麼？",
+    "(5, 7)",
+    "第一欄最大值來自第二個點，第二欄來自第一個點。整合結果不必等於任何一列。",
+    [
+     "(5, 3)",
+     "(5, 7)",
+     "(4, 6)",
+     "(2, 7)"
+    ]
+   ],
+   [
+    "若有 512 個點，每點 64 維，Feature Transform 預測的方陣共有幾個元素？",
+    4096,
+    "每個點共用一個 64 × 64 矩陣，點數 512 不影響矩陣大小。"
+   ],
+   [
+    "做部件分割，把 1024 維全域特徵接到每點 64 維特徵後，每點幾維？",
+    1088,
+    "沿特徵方向串接，1024 + 64 = 1088。每點同時保留自身和整體資訊。"
+   ],
+   [
+    "各欄都沒有並列最大值。某點在所有欄都排第二，僅考慮全域 Max Pooling 這條路徑，它收到什麼梯度？",
+    "各欄都是零",
+    "最大值的局部導數只傳給取得該欄最大值的位置。其他路徑需另外分析。",
+    [
+     "各欄都是零",
+     "只收第二欄梯度",
+     "得到最大值的一半",
+     "各欄均分梯度"
+    ]
+   ]
+  ]
+ ],
+ [
+  "12　PointNet++ 與 FPS",
+  "",
+  [
+   [
+    "一維點集 {0, 2, 6, 9, 14} 已選 0、14 作中心。FPS 下一個中心的座標是多少？",
+    6,
+    "2、6、9 到最近中心的距離分別為 2、6、5。最大的最短距離是 6。"
+   ],
+   [
+    "上題再加入 6 後，中心為 {0, 6, 14}。此時覆蓋盲區指標是多少？",
+    3,
+    "2 距最近中心 2，9 距最近中心 3，已選點為 0。取最大值得 3。"
+   ],
+   [
+    "同一個中心用三個不同半徑抓鄰居，再串接三組特徵。這屬於哪種方法？",
+    "MSG 多尺度分組",
+    "MSG 在同一層用多個半徑，MRG 則整合不同解析度層級的資訊。",
+    [
+     "MRG 多解析度分組",
+     "MSG 多尺度分組",
+     "FPS 最遠點採樣",
+     "全域最大池化"
+    ]
+   ]
+  ]
+ ],
+ [
+  "13　檢索與詞彙權重",
+  "",
+  [
+   [
+    "倒排索引中 A 出現在文件 {1, 3, 5, 8}，B 出現在 {2, 3, 8}。查詢 A AND B 有幾筆？",
+    2,
+    "取交集得到文件 3 和 8。"
+   ],
+   [
+    "共 1000 篇文章，某詞在 10 篇出現，在目標文章出現 99 次。用講義 log₁₀(count + 1) 求 TF-IDF。",
+    4,
+    "TF = log₁₀(100) = 2，IDF = log₁₀(1000/10) = 2，乘積為 4。"
+   ],
+   [
+    "兩個非零向量分別為 (1, 2) 與 (3, 6)，餘弦相似度是多少？",
+    1,
+    "後者是前者的正倍數，方向完全相同。內積 15 除以兩向量長度乘積 15。"
+   ],
+   [
+    "BM25 固定文件長度、正 IDF 和正 k₁，詞頻從 1 加到 2，與從 99 加到 100，哪次增益較大？",
+    "第一次較大",
+    "詞頻項隨次數上升逐漸飽和，前幾次出現的邊際貢獻較大。",
+    [
+     "兩次增益相同",
+     "第一次較大",
+     "第二次較大",
+     "兩次增益皆零"
+    ]
+   ]
+  ]
+ ],
+ [
+  "14-1　找得準、找得全嗎？",
+  "資料庫有 100 篇論文，其中 20 篇相關。搜尋系統回傳 15 篇，其中 12 篇相關。",
+  [
+   [
+    "Precision 是多少？",
+    0.8,
+    "回傳 15 篇，命中 12 篇。P = 12 ÷ 15 = 0.8。"
+   ],
+   [
+    "Recall 是多少？",
+    0.6,
+    "分母換成所有相關文件。R = 12 ÷ 20 = 0.6。"
+   ],
+   [
+    "F1 是多少？",
+    0.6857142857142857,
+    "TP = 12、FP = 3、FN = 8。F1 = 2TP ÷ (2TP + FP + FN) = 24 ÷ 35 ≈ 0.686。"
+   ],
+   [
+    "怕漏掉重要論文，想讓 Recall 權重更高，該用哪個指標？",
+    "F₂",
+    "β 大於 1 時，Fβ 更重視 Recall。",
+    [
+     "F₂",
+     "F₀.₂₅",
+     "F₀.₅",
+     "F₁"
+    ]
+   ],
+   [
+    "沿用上面的資料，算出 F₂。",
+    0.631578947368421,
+    "F₂ = 5PR ÷ (4P + R) = 2.4 ÷ 3.8 ≈ 0.632。"
+   ]
+  ]
+ ],
+ [
+  "14-2　ROC 與 AUC",
+  "相關文件的分數是 0.9、0.6、0.4，無關文件是 0.8、0.3。分數越高越相關。",
+  [
+   [
+    "門檻設為 0.6，含等於門檻的文件。TPR 是多少？",
+    0.6666666666666666,
+    "3 篇相關文件有 2 篇達標。TPR = Recall = 2 ÷ 3 ≈ 0.667。"
+   ],
+   [
+    "同樣門檻下，FPR 是多少？",
+    0.5,
+    "2 篇無關文件中，只有 0.8 被誤選。FPR = FP ÷ (FP + TN) = 1 ÷ 2。"
+   ],
+   [
+    "調低門檻到 0.4，含等於門檻。ROC 上的點怎麼移動？",
+    "垂直向上",
+    "新加入的 0.4 是相關文件，TPR 升至 1，FPR 仍是 0.5。",
+    [
+     "水平向左",
+     "水平向右",
+     "垂直向上",
+     "向右上方"
+    ]
+   ],
+   [
+    "把每篇相關文件和每篇無關文件兩兩比較，求 ROC AUC。",
+    0.6666666666666666,
+    "共 3 × 2 = 6 組。0.9 贏 2 組，0.6 和 0.4 各贏 1 組。AUC = 4 ÷ 6 ≈ 0.667。"
+   ]
+  ]
+ ],
+ [
+  "14-3　NDCG 排名折扣",
+  "四篇候選文件依系統排名的相關度為 [1, 3, 0, 2]。採講義的線性增益，排名從 1 開始，折扣分母為 log₂(i + 1)。",
+  [
+   [
+    "CG@4 是多少？",
+    6,
+    "忽略順序直接加總。1 + 3 + 0 + 2 = 6。"
+   ],
+   [
+    "DCG@4 是多少？",
+    3.7541423768611586,
+    "1 ÷ 1 + 3 ÷ log₂(3) + 0 ÷ 2 + 2 ÷ log₂(5) ≈ 3.754。"
+   ],
+   [
+    "IDCG@4 是多少？",
+    4.7618595071429155,
+    "理想順序為 [3, 2, 1, 0]。3 + 2 ÷ log₂(3) + 1 ÷ 2 ≈ 4.762。"
+   ],
+   [
+    "NDCG@4 是多少？",
+    0.7883773914853737,
+    "實際 DCG 除以理想 DCG，約 3.754 ÷ 4.762 ≈ 0.788。"
+   ],
+   [
+    "只看前兩名，NDCG@2 是多少？",
+    0.6787622294601761,
+    "實際前兩名是 [1, 3]，理想前兩名要從全部候選中挑 [3, 2]。2.893 ÷ 4.262 ≈ 0.679。"
+   ]
+  ]
+ ],
+ [
+  "14-4　第一個答案在哪裡？",
+  "每次查詢只看第一個相關結果。",
+  [
+   [
+    "四次查詢首次命中的名次是 1、4、未命中、2。MRR 是多少？",
+    0.4375,
+    "未命中算 0，仍計入分母。(1 + 1/4 + 0 + 1/2) ÷ 4 = 0.4375。"
+   ],
+   [
+    "同一查詢的兩組排名 A = [1, 0, 1]、B = [1, 1, 0]，1 表示相關。哪個敘述正確？",
+    "RR 相同，B 的 NDCG@3 較高",
+    "兩組第一名都命中，RR 都是 1。B 讓另一篇相關文件排在第二名，折扣較少。",
+    [
+     "RR 與 NDCG@3 兩者皆相同",
+     "B 的 RR 較高，NDCG@3 相同",
+     "RR 相同，B 的 NDCG@3 較高",
+     "RR 相同，A 的 NDCG@3 較高"
+    ]
+   ]
+  ]
+ ],
+ [
+  "15　RAG",
+  "",
+  [
+   [
+    "公司規章每週更新，生成模型權重固定。如何直接更新 RAG 的非參數記憶？",
+    "更新文件及索引",
+    "外部文件庫與檢索索引屬於非參數記憶，更新後可檢索新規章。",
+    [
+     "更新文件及索引",
+     "重訓解碼器權重",
+     "提高生成溫度",
+     "延長生成字數"
+    ]
+   ],
+   [
+    "先在每篇文件下算完整答案的機率，再按檢索權重加總。是哪種架構？",
+    "RAG-Sequence",
+    "Sequence 先對各 token 機率相乘，再對文件求和。Token 在每一步先對文件求和。",
+    [
+     "RAG-Token",
+     "純向量檢索",
+     "無檢索生成",
+     "RAG-Sequence"
+    ]
+   ],
+   [
+    "兩篇文件的權重是 0.6、0.4。給定相同前文，下一詞在兩篇下的機率是 0.5、0.2。RAG-Token 混合機率為何？",
+    0.38,
+    "0.6 × 0.5 + 0.4 × 0.2 = 0.38。"
+   ]
+  ]
+ ],
+ [
+  "16　Diffusers 實驗",
+  "",
+  [
+   [
+    "比較 10 步與 30 步，想固定起始雜訊。哪個設計較合適？",
+    "每輪重設相同 seed",
+    "同一環境與設定下，每輪重設相同 seed 可重現亂數起點。只設一次會接著抽樣。",
+    [
+     "同時改寫文字提示",
+     "每輪重設相同 seed",
+     "每輪更換不同 seed",
+     "迴圈外只設一次 seed"
+    ]
+   ],
+   [
+    "Stable Diffusion 推論時，U-Net 已預測雜訊。哪個元件依排程算下一步 latent？",
+    "Scheduler",
+    "Scheduler 結合本步預測、當前 latent 和時間步更新規則。VAE Decoder 最後才還原像素。",
+    [
+     "Scheduler",
+     "Text Encoder",
+     "Tokenizer",
+     "VAE Decoder"
+    ]
+   ],
+   [
+    "固定開銷為 2 秒，每步耗時 0.3 秒。從 10 步改成 30 步，總時間多幾秒？",
+    6,
+    "原本 5 秒，改後 11 秒。兩次固定開銷抵消，增加 20 × 0.3 = 6 秒。"
+   ]
+  ]
+ ],
+ [
+  "17　跨章手算",
+  "",
+  [
+   [
+    "WGAN 採最大化真分數均值減假分數均值。真分數 [5, 7]，假分數 [1, 3]，未加懲罰的目標值是多少？",
+    4,
+    "兩組均值為 6 和 2，差值為 4。若改成最小化的 loss，符號會反轉。"
+   ]
+  ]
+ ],
+ [
+  "18　綜合辨析",
+  "",
+  [
+   [
+    "PointNet 打亂點順序，以及 RAG 打亂文件順序並連同各文件權重一起移動。忽略浮點誤差，哪個運算會改變？",
+    "兩者結果都不變",
+    "Max 對排列不敏感。加權和只要每個權重仍配對原文件，改變加總次序也不改變結果。",
+    [
+     "只有逐欄最大值改變",
+     "兩者結果都不變",
+     "只有文件加權和改變",
+     "兩者結果都會改變"
+    ]
+   ]
+  ]
+ ]
+]
+const scopeSelect=document.getElementById('scope');groups.forEach((g,i)=>scopeSelect.add(new Option(g[0],i)));scopeSelect.onchange=draw;
+const key='ai67-v1', $=s=>document.querySelector(s)
+scopeSelect.add(new Option('待重練錯題','-2'));let wrong=[];let saved={}
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function valid(v,a){
+if(typeof a==='string')return v===a
+if(!/^\d*\.?\d+%?$/.test(v))return false
+return Math.abs(parseFloat(v)/(v.endsWith('%')?100:1)-a)<=.00051
+}
+function update(){
+let list=Object.values(saved),n=list.length,c=list.filter(e=>e.ok).length
+$('#statusText').textContent='全卷已答 '+n+' / 67　答對 '+c+'　待複習 '+(n-c)
+$('progress').value=n
+$('#retry').disabled=n===c
+try{localStorage.setItem(key,JSON.stringify(saved))}catch{}
+}
+function draw(){
+let i=0,m=$('main');m.innerHTML=scopeSelect.value==="-2"&&!wrong.length?"先作答，再按下方「全卷錯題重練」。":""
+for(let [idx,[title,intro,qs]] of groups.entries()){if(Number(scopeSelect.value)>=0 && idx!=scopeSelect.value){i+=qs.length;continue}
+if(scopeSelect.value==='-2'&&!wrong.some(id=>id>i&&id<=i+qs.length)){i+=qs.length;continue}m.insertAdjacentHTML('beforeend','<h2>'+title+'</h2><p>'+intro+'</p>')
+for(let [q,a,why,opts] of qs){
+let id=++i;if(scopeSelect.value==='-2'&&!wrong.includes(id))continue;let box=document.createElement('article')
+box.innerHTML='<form><label><b>'+id+'　</b>'+q+(opts?'<select required><option value="">選擇答案</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input required inputmode="decimal" placeholder="輸入數值" autocomplete="off">')+'</label><button>核對答案</button></form><aside hidden aria-live="polite"></aside>'
+m.append(box)
+let f=box.firstChild,x=f.elements[0],msg=box.lastChild
+function show({v,ok}){
+x.value=v;x.disabled=true;f.elements[1].hidden=true;msg.hidden=false;msg.className=ok?'':'bad';msg.textContent=(ok?'✓ 答對了。':'再想一下。')+why
+}
+if(saved[id])show(saved[id])
+f.onsubmit=e=>{e.preventDefault();let v=x.value.trim().replace('％','%');if(!opts&&!/^\d*\.?\d+%?$/.test(v)){alert('請輸入小數或百分比');return}show(saved[id]={v,ok:valid(v,a)});update()}
+}}
+update()
+}
+$('#retry').onclick=()=>{wrong=Object.keys(saved).filter(k=>!saved[k].ok).map(Number);for(let k of wrong)delete saved[k];scopeSelect.value=-2;draw();document.querySelector('main input:enabled,main select:enabled')?.focus()}
+$('#reset').onclick=()=>{if(confirm('清除全部作答紀錄？')){saved={};scopeSelect.value=-1;draw();scrollTo(0,0)}}
+draw()
+</script></html>
