@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>永續工程師 · 歷屆模擬考與速記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Header -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="btnHomeLogo" type="button" aria-label="回到首頁">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">永續工程師</span>
+            <span class="brand-sub">歷屆模擬 · 速記題庫</span>
+          </span>
+        </button>
+
+        <nav class="topnav" aria-label="主導覽">
+          <button class="nav-pill is-active" data-nav="home" type="button">模擬考場</button>
+          <button class="nav-pill" data-nav="browse" type="button">速記題庫</button>
+          <button class="nav-pill" data-nav="wrong" type="button">
+            錯題本 <span class="nav-badge" id="navWrongCount">0</span>
+          </button>
+          <button class="nav-pill" data-nav="starred" type="button">
+            收藏 <span class="nav-badge" id="navStarCount">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main class="main-content" id="mainContent" tabindex="-1"></main>
+
+    <!-- Question Navigator Drawer / Modal -->
+    <div class="drawer-backdrop" id="navDrawerBackdrop" hidden>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <div class="drawer-header">
+          <h2 id="drawerTitle">題號總覽</h2>
+          <button class="icon-btn" id="btnCloseDrawer" type="button" aria-label="關閉">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="drawer-legend">
+          <span><i class="dot dot-current"></i>目前</span>
+          <span><i class="dot dot-correct"></i>答對</span>
+          <span><i class="dot dot-wrong"></i>答錯</span>
+          <span><i class="dot dot-unanswered"></i>未作答</span>
+        </div>
+        <div class="drawer-grid" id="drawerGrid"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
