@@ -53,11 +53,58 @@
 <p>反過來，每次到達獨立地以機率 p 分到 A，其餘到 B。給定總數 n，A 有 k 次的機率是二項機率。若總數也隨機，把它乘回去，令 m=λt，就能看出獨立性。</p>
 <div class="eq">P(A=k,B=j) = P(N=k+j) C(k+j,k)pᵏ(1−p)ʲ<br>= [e<sup>−mp</sup>(mp)ᵏ/k!] [e<sup>−m(1−p)</sup>(m(1−p))ʲ/j!]</div>
 <p>未固定總數時，兩類獨立。固定總數後，知道 A 就知道 B。集點題若每次獨立得到一種貼紙，各類首達時間獨立，所以 t 前集齊機率是 ∏ᵢ(1−e<sup>−λpᵢt</sup>)。比較 <a href="#p73">7-3 四種車</a>。</p>
+<div id="sampling">
 <h3>分類機率隨到達時刻 y 改變</h3>
-<p>把時間切成 dy，每小段平均進來 λ dy 人，其中有 p(y) 的機會被保留。各人獨立標記時，保留總數服從 Poisson，平均為 ∫₀ᵗ λp(y) dy。</p>
-<b>無限櫃員。</b> 起初空系統，服務時間 C 的分布函數是 G。於 y 進來的人，t 時還在的機率是 1−G(t−y)。令 u=t−y，平均在場數為 λ∫₀ᵗ[1−G(u)]du。若 C∼Exp(μ)，得到 λ(1−e<sup>−μt</sup>)/μ。延遲通報則保留已經被看見的事件，改用延遲的 CDF G(t−y)。
-<b>折現理賠。</b> 每件平均金額 c，與時間獨立，於 y 折現乘 e<sup>−ry</sup>。累加每小段期望得 λc∫₀ᵗ e<sup>−ry</sup>dy = λc(1−e<sup>−rt</sup>)/r，r>0。
-<b>中途派送。</b> 長度 u 內平均來 λu 件，每件到區間末平均等 u/2。分別在 t、T 清空，總期望等待 λ[t²+(T−t)²]/2，微分得 λ(2t−T)，故在 T/2 派送最省等待。</section>
+<p>把觀察時間固定在 <b>t</b>，用 <b>y</b> 表示某位顧客到達的時刻。這位顧客被選中的機率就是 <b>p(y)</b>。</p>
+<figure>
+<svg viewBox="0 0 360 102" role="img" aria-label="顧客在第 3 分鐘到達，第 10 分鐘觀察，已經過 7 分鐘">
+<path stroke="#a2b5bb" stroke-width="3" d="M18 50H334"/>
+<path stroke="#087c72" stroke-width="5" d="M111 50H334"/>
+<g fill="#087c72"><circle cx="111" cy="50" r="6"/><circle cx="334" cy="50" r="6"/></g>
+<g text-anchor="middle" font-size="15" fill="#173548"><text x="18" y="80">0</text><text x="111" y="80">y = 3</text><text x="328" y="80">t = 10</text><text x="111" y="26">到達</text><text x="328" y="26">觀察</text><text x="219" y="39" fill="#087c72">t − y = 7 分鐘</text></g></svg>
+<figcaption>同樣在第 10 分鐘觀察，第 3 分鐘來的人距離到達已過 7 分鐘，第 9 分鐘來的人只經過 1 分鐘。兩人仍在場的機率可能不同。</figcaption>
+</figure>
+<ol><li>把時間切成小段 dy，每段平均來 λ dy 人。</li><li>乘上選中機率 p(y)，這段平均選中約 λ p(y) dy 人。</li><li>把 0 到 t 的各段加起來，就得到平均選中人數。</li></ol>
+<div class="eq">E[N₁(t)] = λ ∫₀ᵗ p(y) dy</div>
+<p>各人依到達時刻獨立分類時，選中人數服從 Poisson 分配。若 p(y) 固定為 p，平均就回到 λpt。</p>
+<h3>①　無限櫃員</h3>
+<p><b>到時間 t，還有多少人在接受服務？</b></p>
+<p>系統起初為空，顧客一到就開始服務。服務時間 C 的分布函數為 G，且各人的服務時間彼此獨立，也與到達過程獨立。</p>
+<p>在 y 到達的人，服務時間要超過 t−y 才會留在場內。</p>
+<div class="eq">p(y) = P(C &gt; t−y)<br>　　 = 1 − G(t−y)</div>
+<p>代入平均人數公式，再令 u = t−y。</p>
+<div class="eq">E[L(t)] = λ ∫₀ᵗ [1−G(t−y)] dy<br>　　　 = λ ∫₀ᵗ [1−G(u)] du</div>
+<p>若 C ∼ Exp(μ)，尾機率為 e<sup>−μu</sup>，其中 μ 是服務速率。</p>
+<div class="eq">E[L(t)] = λ ∫₀ᵗ e<sup>−μu</sup> du<br>　　　 = (λ/μ)(1−e<sup>−μt</sup>)</div>
+<hr>
+<h3>②　延遲通報</h3>
+<p><b>到時間 t，已經有多少事件被通報？</b></p>
+<p>這裡 C 代表通報所需時間，G 是它的分布函數。事件在 y 發生，只要延遲時間不超過 t−y，就已經收到通報。</p>
+<table><tr><th>要算哪一類？</th><th>條件</th><th>選中機率</th></tr>
+<tr><td>已通報</td><td>C ≤ t−y</td><td>G(t−y)</td></tr>
+<tr><td>未通報</td><td>C &gt; t−y</td><td>1−G(t−y)</td></tr></table>
+<div class="eq">平均已通報數 = λ ∫₀ᵗ G(u) du</div>
+<p class="muted">驗算時，把已通報和未通報的平均數相加，應該得到 λt。</p>
+<hr>
+<h3>③　折現理賠</h3>
+<p><b>把每筆理賠折算回現在，平均總額是多少？</b></p>
+<p>每筆理賠平均金額為 c，與到達時間獨立。連續折現率為 r &gt; 0。</p>
+<ul><li>在 y 發生的一筆理賠，平均現值為 c e<sup>−ry</sup>。</li><li>小段 dy 內平均發生 λ dy 筆，乘上每筆現值後再加總。</li></ul>
+<div class="eq">E[Y] = λc ∫₀ᵗ e<sup>−ry</sup> dy<br>　　 = (λc/r)(1−e<sup>−rt</sup>)</div>
+<p class="muted">這裡的 y 是從現在到付款的時間，所以折現用 y。前兩題算到達後經過多久，才用 t−y。</p>
+<hr>
+<h3>④　中途派送</h3>
+<p><b>最後一次派送固定在 T，何時加派一次，能讓總等待時間最短？</b></p>
+<p>這題的 t 是要決定的中途派送時刻。長度 u 的區間內平均來 λu 件，每件等到區間末才派送，平均等 u/2。</p>
+<table><tr><th>批次</th><th>平均件數</th><th>每件平均等待</th></tr>
+<tr><td>0 到 t</td><td>λt</td><td>t/2</td></tr>
+<tr><td>t 到 T</td><td>λ(T−t)</td><td>(T−t)/2</td></tr></table>
+<p>每批的平均件數乘上每件平均等待時間，再把兩批加總。</p>
+<div class="eq">E[W] = λ[t² + (T−t)²]/2</div>
+<p>對 t 微分，令導數為 0。</p>
+<div class="eq">λ(2t−T) = 0<br><b>t* = T/2</b></div>
+<p>當 λ &gt; 0，二階導數 2λ 為正，故在正中間派送可使總期望等待時間最短。</p>
+</div></section>
 <section id="nh"><small>L4　80–93　／　EXTENSIONS</small><h2>05　變動速率與隨機總量</h2><p>非齊次 Poisson 過程仍有獨立增量，但早上和中午同樣一小時，平均人數可能不同。把區間下的面積當作 Poisson 參數。</p>
 <div class="eq">N(b)−N(a) ∼ Pois(∫ₐᵇ λ(u)du)</div>
 <figure id="stand"></figure>
